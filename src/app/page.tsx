@@ -76,8 +76,8 @@ export default function LoginPage() {
     <div className="relative flex flex-col items-center justify-center min-h-screen p-6 overflow-hidden">
       <div
         className="absolute inset-0 bg-cover bg-center z-[-20]"
-        style={{ backgroundImage: "url('https://placehold.co/1920x1080.png')" }}
-        data-ai-hint="nature food background"
+        style={{ backgroundImage: "url('https://placehold.co/1920x1080/000000/000000.png')" }}
+        data-ai-hint="black background"
       />
       <div className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/70 to-muted/80 z-[-10]" />
       
