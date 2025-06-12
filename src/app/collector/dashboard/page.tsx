@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Truck, Sparkles, Home, Loader2 as LoaderIcon, AlertTriangle, Search, Scale, Building2, Utensils, PawPrintIcon, LeafIcon } from 'lucide-react';
+import { Truck, Sparkles, Home, Loader2 as LoaderIcon, AlertTriangle, Search, Scale, Building2, Utensils, PawPrintIcon, LeafIcon, ClipboardList, PackageCheck, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { useState, useEffect, useMemo } from 'react';
@@ -158,6 +158,74 @@ export const mockFoodItems: FoodItem[] = [
 }
 ];
 
+export interface AssignedTask {
+  id: string;
+  foodItemTitle: string;
+  quantity: string;
+  pickupFrom: {
+    name: string;
+    location: string;
+    contact?: string;
+  };
+  deliverTo?: {
+    name: string;
+    location: string;
+    contact?: string;
+  };
+  status: 'Pending Pickup' | 'En Route' | 'Pending Drop-off at Hub' | 'Delivered' | 'Completed';
+  notes?: string;
+}
+
+const mockAssignedTasks: AssignedTask[] = [
+  {
+    id: 'task1',
+    foodItemTitle: 'Surplus Sandwiches & Salads (Fresh)',
+    quantity: 'Approx. 20 units',
+    pickupFrom: {
+      name: 'Event Co.',
+      location: '123 Business Park, Downtown',
+      contact: '555-1234',
+    },
+    deliverTo: {
+      name: 'Community Shelter Downtown',
+      location: '101 Main Street, Downtown',
+      contact: 'Shelter Admin (555-7777)',
+    },
+    status: 'Pending Pickup',
+    notes: 'Recipient expects delivery by 5 PM.',
+  },
+  {
+    id: 'task2',
+    foodItemTitle: 'Catered Lunch (7hrs old)',
+    quantity: 'Approx. 10 meals',
+    pickupFrom: {
+      name: 'Startup Inc.',
+      location: 'Innovation Center, Conf Room A',
+      contact: '555-0015',
+    },
+    status: 'Pending Pickup',
+    notes: 'Pickup confirmed with organizer for 3 PM.',
+  },
+  {
+    id: 'task3',
+    foodItemTitle: 'Fruit Stand Surplus (2 days old, Priced)',
+    quantity: '2 crates',
+    pickupFrom: {
+        name: 'Green Farms',
+        location: 'Farmers Market, Stall 12',
+        contact: '555-0002',
+    },
+    deliverTo: {
+        name: 'Animal Feed Processor Inc.',
+        location: 'Industrial Area, Unit B',
+        contact: 'Processor Admin (555-9999)'
+    },
+    status: 'En Route',
+    notes: 'Invoice #123 required for priced item.'
+  }
+];
+
+
 export default function CollectorDashboardPage() {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(true);
@@ -165,6 +233,7 @@ export default function CollectorDashboardPage() {
   const [quantitySearch, setQuantitySearch] = useState('');
   const [organizerSearch, setOrganizerSearch] = useState('');
   const [activeTab, setActiveTab] = useState<string>("fresh");
+  const [assignedTasks, setAssignedTasks] = useState<AssignedTask[]>(mockAssignedTasks);
 
   const filteredItemsByCategory = useMemo(() => {
     const now = new Date();
@@ -185,7 +254,7 @@ export default function CollectorDashboardPage() {
             const matchesQuantity = quantitySearchLower === '' ||
                 item.quantity.toLowerCase().includes(quantitySearchLower);
             const matchesOrganizer = organizerSearchLower === '' ||
-                item.contact.toLowerCase().includes(organizerSearchLower);
+                (item.contact && item.contact.toLowerCase().includes(organizerSearchLower));
             return matchesSearchTerm && matchesQuantity && matchesOrganizer;
         });
     }
@@ -215,15 +284,13 @@ export default function CollectorDashboardPage() {
 
 
   const handleClaimItem = (id: string) => {
-    const item = mockFoodItems.find(fi => fi.id === id); // Check against all mock items to find it
+    const item = mockFoodItems.find(fi => fi.id === id); 
     if (item) {
         const now = new Date();
         const itemAgeInMs = now.getTime() - item.uploadTimestamp.getTime();
-        const itemAgeInHours = itemAgeInMs / (1000 * 60 * 60);
         const twelveHoursInMs = 12 * 60 * 60 * 1000;
 
-
-        if (itemAgeInMs > (4 * 60 * 60 * 1000) && itemAgeInMs <= twelveHoursInMs) { // 4 to 12 hours
+        if (itemAgeInMs > (4 * 60 * 60 * 1000) && itemAgeInMs <= twelveHoursInMs) { 
            toast({
             title: "Confirmation Required",
             description: `Confirmation requested from Event Organizer for "${item.title}". You will be notified of its availability.`,
@@ -234,13 +301,19 @@ export default function CollectorDashboardPage() {
             description: `You've ${item.priceType === 'selling' ? 'expressed interest in purchasing' : 'claimed'} "${item.title}". Please coordinate pickup.`,
           });
         }
-        // To visually remove claimed items (mock behavior)
-        // In a real app, this would come from backend state update
-        // For now, let's assume we update mockFoodItems directly for simplicity in demo
-        const updatedMockItems = mockFoodItems.map(fi => fi.id === id ? {...fi, isClaimed: true } : fi);
-        // This won't re-render if mockFoodItems is not a state, so the filter will handle it.
-        // However, to make it more "real", one might setMockFoodItems(updatedMockItems) if it were state.
     }
+  };
+
+  const handleUpdateTaskStatus = (taskId: string, newStatus: AssignedTask['status']) => {
+    setAssignedTasks(prevTasks => 
+        prevTasks.map(task => 
+            task.id === taskId ? { ...task, status: newStatus } : task
+        )
+    );
+    toast({
+        title: "Task Status Updated (Mock)",
+        description: `Task "${assignedTasks.find(t=>t.id === taskId)?.foodItemTitle}" marked as ${newStatus}.`,
+    });
   };
   
   const getTabEmptyState = () => {
@@ -284,7 +357,7 @@ export default function CollectorDashboardPage() {
               <Truck className="h-8 w-8 sm:h-10 sm:w-10 text-primary" />
               <div>
                 <h1 className="font-headline text-2xl sm:text-3xl md:text-4xl font-bold">Food Collector Dashboard</h1>
-                <p className="text-muted-foreground text-base sm:text-lg">Categorize and claim/purchase surplus food based on its intended use.</p>
+                <p className="text-muted-foreground text-base sm:text-lg">Categorize, claim/purchase surplus food, and manage assigned tasks.</p>
               </div>
             </div>
             <Link href="/?showRoles=true" passHref>
@@ -373,9 +446,82 @@ export default function CollectorDashboardPage() {
             ))}
           </Tabs>
           
+          <Card className="shadow-lg mb-6 sm:mb-8">
+            <CardHeader>
+              <div className="flex items-center gap-2 sm:gap-3">
+                  <ClipboardList className="h-6 w-6 sm:h-7 sm:w-7 text-primary" />
+                  <CardTitle className="font-headline text-xl sm:text-2xl">My Assigned Tasks</CardTitle>
+              </div>
+              <CardDescription className="text-sm sm:text-base">
+                Manage your assigned pickups and deliveries.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {assignedTasks.length > 0 ? (
+                <ul className="space-y-4">
+                  {assignedTasks.map((task) => (
+                    <li key={task.id} className="p-3 sm:p-4 border rounded-lg bg-card shadow">
+                      <h3 className="font-semibold text-base sm:text-lg">{task.foodItemTitle} <span className="text-sm font-normal text-muted-foreground">({task.quantity})</span></h3>
+                      <p className="text-xs sm:text-sm text-muted-foreground">
+                        Status: <span className={`font-medium ${
+                            task.status === 'Pending Pickup' ? 'text-orange-500' :
+                            task.status === 'En Route' ? 'text-blue-500' :
+                            task.status === 'Delivered' || task.status === 'Completed' ? 'text-green-500' :
+                            'text-muted-foreground'
+                        }`}>{task.status}</span>
+                      </p>
+                      <div className="mt-2 text-xs sm:text-sm space-y-1">
+                        <p><strong className="font-medium">Pickup From:</strong> {task.pickupFrom.name} ({task.pickupFrom.location})</p>
+                        {task.pickupFrom.contact && <p><strong className="font-medium">Contact:</strong> {task.pickupFrom.contact}</p>}
+                        {task.deliverTo && (
+                          <>
+                            <p><strong className="font-medium">Deliver To:</strong> {task.deliverTo.name} ({task.deliverTo.location})</p>
+                            {task.deliverTo.contact && <p><strong className="font-medium">Contact:</strong> {task.deliverTo.contact}</p>}
+                          </>
+                        )}
+                        {task.notes && <p><strong className="font-medium">Notes:</strong> {task.notes}</p>}
+                      </div>
+                      <div className="mt-3 sm:mt-4 flex flex-col sm:flex-row gap-2">
+                        {task.status === 'Pending Pickup' && (
+                           <Button 
+                             size="sm" 
+                             variant="outline" 
+                             onClick={() => handleUpdateTaskStatus(task.id, task.deliverTo ? 'En Route' : 'Pending Drop-off at Hub')}
+                             className="text-xs sm:text-sm w-full sm:w-auto"
+                           >
+                             <Truck className="mr-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" /> Mark as Picked Up / En Route
+                           </Button>
+                        )}
+                        {(task.status === 'En Route' || task.status === 'Pending Drop-off at Hub') && (
+                           <Button 
+                             size="sm" 
+                             variant="default" 
+                             onClick={() => handleUpdateTaskStatus(task.id, 'Completed')}
+                             className="text-xs sm:text-sm w-full sm:w-auto"
+                           >
+                             <CheckCircle className="mr-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" /> Mark as Delivered / Completed
+                           </Button>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="text-center py-6">
+                    <PackageCheck className="mx-auto h-10 w-10 sm:h-12 sm:w-12 text-muted-foreground mb-3" />
+                    <p className="text-muted-foreground text-sm sm:text-base">No assigned tasks at the moment.</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle className="font-headline text-xl sm:text-2xl">Waste Management & Manufacturer Connect</CardTitle>
+              <div className="flex items-center gap-2 sm:gap-3">
+                <Sparkles className="h-6 w-6 sm:h-7 sm:w-7 text-primary" />
+                <CardTitle className="font-headline text-xl sm:text-2xl">Waste Management & Manufacturer Connect</CardTitle>
+              </div>
               <CardDescription className="text-sm sm:text-base">
                 Get AI suggestions for food waste and find organic manufacturers.
               </CardDescription>
