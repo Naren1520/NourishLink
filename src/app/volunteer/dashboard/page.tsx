@@ -4,25 +4,31 @@
 import { AppHeader } from '@/components/AppHeader';
 import { FoodListItem, type FoodItem } from '@/components/FoodListItem'; 
 import { Button } from '@/components/ui/button';
-import { HandHelping, ListFilter, Home, Loader2 as LoaderIcon, AlertTriangle } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { HandHelping, ListFilter, Home, Loader2 as LoaderIcon, AlertTriangle, ClipboardList, ClockIcon, HelpCircleIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { mockFoodItems } from '@/app/collector/dashboard/page';
 
+interface CollectionAssignment extends FoodItem {
+  assignmentStatus: string;
+}
+
 export default function VolunteerDashboardPage() {
   const { toast } = useToast();
   const [availableDonations, setAvailableDonations] = useState<FoodItem[]>([]);
+  const [collectionAssignments, setCollectionAssignments] = useState<CollectionAssignment[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const twelveHoursInMs = 12 * 60 * 60 * 1000;
     const now = new Date();
-    const filteredItems = mockFoodItems.filter(item => { 
+    const initialFilteredItems = mockFoodItems.filter(item => { 
       const itemAgeInMs = now.getTime() - item.uploadTimestamp.getTime();
       return item.priceType === 'free' && !item.isClaimed && itemAgeInMs <= twelveHoursInMs;
     });
-    setAvailableDonations(filteredItems);
+    setAvailableDonations(initialFilteredItems);
     setIsLoading(false);
   }, []);
 
@@ -33,17 +39,21 @@ export default function VolunteerDashboardPage() {
       const itemAgeInMs = now.getTime() - item.uploadTimestamp.getTime();
       const itemAgeInHours = itemAgeInMs / (1000 * 60 * 60);
 
+      let status = "Pickup Scheduled";
+      let toastMessage = `You've initiated collection for "${item.title}". Please arrange pickup.`;
+
       if (itemAgeInHours > 4 && itemAgeInHours <= 12) {
-        toast({
-          title: "Confirmation Required",
-          description: `Confirmation requested from Event Organizer for "${item.title}". You will be notified of its availability.`,
-        });
-      } else {
-        toast({
-          title: "Collection Initiated (Mock)",
-          description: `You've initiated collection for "${item.title}". Please arrange pickup.`,
-        });
+        status = "Confirmation Pending with Organizer";
+        toastMessage = `Confirmation requested from Event Organizer for "${item.title}". You will be notified of its availability.`;
       }
+      
+      setCollectionAssignments(prev => [...prev, { ...item, assignmentStatus: status }]);
+      setAvailableDonations(prev => prev.filter(fi => fi.id !== id));
+      
+      toast({
+        title: "Collection Initiated",
+        description: toastMessage,
+      });
     }
   };
 
@@ -95,6 +105,42 @@ export default function VolunteerDashboardPage() {
               <p className="text-muted-foreground text-sm sm:text-base">No free items listed in the last 12 hours. Please check back later.</p>
             </div>
           )}
+
+          <Card className="mt-6 sm:mt-8 shadow-lg">
+            <CardHeader>
+                <div className="flex items-center gap-2 sm:gap-3">
+                    <ClipboardList className="h-6 w-6 sm:h-7 sm:w-7 text-primary" />
+                    <CardTitle className="font-headline text-xl sm:text-2xl">My Collection Assignments</CardTitle>
+                </div>
+              <CardDescription className="text-sm sm:text-base">
+                Food items you have committed to collect.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {collectionAssignments.length > 0 ? (
+                <ul className="space-y-4">
+                  {collectionAssignments.map((assignment) => (
+                    <li key={assignment.id} className="p-3 sm:p-4 border rounded-lg bg-card shadow">
+                      <h3 className="font-semibold text-base sm:text-lg">{assignment.title}</h3>
+                      <p className="text-xs sm:text-sm text-muted-foreground">Quantity: {assignment.quantity}</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground">
+                        Status: <span className={`font-medium ${
+                          assignment.assignmentStatus.includes("Pending") ? 'text-orange-500' : 'text-blue-500'
+                        }`}>{assignment.assignmentStatus}</span>
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1">Pickup: {assignment.pickupLocation} ({assignment.pickupDate} at {assignment.pickupTime})</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                 <div className="text-center py-6">
+                  <HelpCircleIcon className="mx-auto h-10 w-10 sm:h-12 sm:w-12 text-muted-foreground mb-3" />
+                  <p className="text-muted-foreground text-sm sm:text-base">You have no collection assignments.</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
         </div>
       </main>
        <footer className="py-4 sm:py-6 px-4 sm:px-6 text-center text-sm text-muted-foreground">
@@ -103,3 +149,4 @@ export default function VolunteerDashboardPage() {
     </div>
   );
 }
+

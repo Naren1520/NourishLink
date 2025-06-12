@@ -4,38 +4,45 @@
 import { AppHeader } from '@/components/AppHeader';
 import { FoodListItem, type FoodItem } from '@/components/FoodListItem';
 import { Button } from '@/components/ui/button';
-import { PawPrint, ListFilter, DollarSign, Home, Loader2 as LoaderIcon, AlertTriangle } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { PawPrint, ListFilter, DollarSign, Home, Loader2 as LoaderIcon, AlertTriangle, ShoppingCart, ClockIcon, HelpCircleIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { mockFoodItems } from '@/app/collector/dashboard/page'; 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+
+interface PurchaseInterest extends FoodItem {
+  interestStatus: string;
+}
 
 export default function AnimalHusbandryDashboardPage() {
   const { toast } = useToast();
   const [availableFeed, setAvailableFeed] = useState<FoodItem[]>([]);
+  const [purchaseInterests, setPurchaseInterests] = useState<PurchaseInterest[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const threeDaysInMs = 3 * 24 * 60 * 60 * 1000;
     const now = new Date();
     
-    const filteredItems = mockFoodItems.filter(item => {
+    const initialFilteredItems = mockFoodItems.filter(item => {
       const itemAgeInMs = now.getTime() - item.uploadTimestamp.getTime();
       return item.priceType === 'selling' && 
              !item.isClaimed && 
              itemAgeInMs <= threeDaysInMs;
     });
-    setAvailableFeed(filteredItems);
+    setAvailableFeed(initialFilteredItems);
     setIsLoading(false);
   }, []);
 
   const handlePurchaseItem = (id: string) => {
     const item = availableFeed.find(fi => fi.id === id);
     if (item) {
+        setPurchaseInterests(prev => [...prev, { ...item, interestStatus: "Purchase Intent Sent - Awaiting Confirmation" }]);
+        setAvailableFeed(prev => prev.filter(fi => fi.id !== id));
         toast({
-          title: "Purchase Intent Sent (Mock)",
-          description: `You've expressed interest in purchasing "${item.title}" for animal feed. Please coordinate payment and pickup.`,
+          title: "Purchase Intent Sent",
+          description: `You've expressed interest in purchasing "${item.title}". It has been added to 'My Purchase Interests' for tracking.`,
         });
     }
   };
@@ -65,7 +72,7 @@ export default function AnimalHusbandryDashboardPage() {
             </div>
           </div>
 
-          <Card className="shadow-lg">
+          <Card className="shadow-lg mb-6 sm:mb-8">
             <CardHeader>
                 <div className="flex items-center gap-2 sm:gap-3">
                     <DollarSign className="h-6 w-6 sm:h-7 sm:w-7 text-primary" />
@@ -101,6 +108,41 @@ export default function AnimalHusbandryDashboardPage() {
               )}
             </CardContent>
           </Card>
+
+          <Card className="shadow-lg">
+            <CardHeader>
+                <div className="flex items-center gap-2 sm:gap-3">
+                    <ShoppingCart className="h-6 w-6 sm:h-7 sm:w-7 text-primary" />
+                    <CardTitle className="font-headline text-xl sm:text-2xl">My Purchase Interests</CardTitle>
+                </div>
+              <CardDescription className="text-sm sm:text-base">
+                Items you have expressed interest in purchasing.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {purchaseInterests.length > 0 ? (
+                <ul className="space-y-4">
+                  {purchaseInterests.map((interest) => (
+                    <li key={interest.id} className="p-3 sm:p-4 border rounded-lg bg-card shadow">
+                      <h3 className="font-semibold text-base sm:text-lg">{interest.title}</h3>
+                      <p className="text-xs sm:text-sm text-muted-foreground">Quantity: {interest.quantity}</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground">Price: ${interest.priceAmount?.toFixed(2)}</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground">
+                        Status: <span className="font-medium text-purple-500">{interest.interestStatus}</span>
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1">Listed: {new Date(interest.uploadTimestamp).toLocaleDateString()} {new Date(interest.uploadTimestamp).toLocaleTimeString()}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                 <div className="text-center py-6">
+                  <HelpCircleIcon className="mx-auto h-10 w-10 sm:h-12 sm:w-12 text-muted-foreground mb-3" />
+                  <p className="text-muted-foreground text-sm sm:text-base">You have not expressed interest in any purchases yet.</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
         </div>
       </main>
        <footer className="py-4 sm:py-6 px-4 sm:px-6 text-center text-sm text-muted-foreground">
@@ -109,3 +151,4 @@ export default function AnimalHusbandryDashboardPage() {
     </div>
   );
 }
+
