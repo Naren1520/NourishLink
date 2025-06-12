@@ -4,11 +4,11 @@
 import { AppHeader } from '@/components/AppHeader';
 import { FoodListItem, type FoodItem } from '@/components/FoodListItem'; 
 import { Button } from '@/components/ui/button';
-import { HandHelping, ListFilter, HeartCrack, Home, Loader2 as LoaderIcon } from 'lucide-react'; // Using HeartCrack if no items
+import { HandHelping, ListFilter, HeartCrack, Home, Loader2 as LoaderIcon, AlertTriangle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { mockFoodItems } from '@/app/collector/dashboard/page'; // Assuming mock data is here for now
+import { mockFoodItems } from '@/app/collector/dashboard/page'; // Using global mock data
 
 export default function VolunteerDashboardPage() {
   const { toast } = useToast();
@@ -16,13 +16,12 @@ export default function VolunteerDashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Volunteers see free items not claimed and not older than 2 days (same as recipient)
-    // Adjust if volunteers should see older items as well
-    const twoDaysInMs = 2 * 24 * 60 * 60 * 1000;
+    // Volunteers see free items not claimed and not older than 12 hours
+    const twelveHoursInMs = 12 * 60 * 60 * 1000;
     const now = new Date();
-    const filteredItems = mockFoodItems.filter(item => {
+    const filteredItems = mockFoodItems.filter(item => { // Using mockFoodItems from collector for broader selection
       const itemAgeInMs = now.getTime() - item.uploadTimestamp.getTime();
-      return item.priceType === 'free' && !item.isClaimed && itemAgeInMs <= twoDaysInMs;
+      return item.priceType === 'free' && !item.isClaimed && itemAgeInMs <= twelveHoursInMs;
     });
     setAvailableDonations(filteredItems);
     setIsLoading(false);
@@ -30,12 +29,13 @@ export default function VolunteerDashboardPage() {
 
   const handleCollectItem = (id: string) => {
     const item = availableDonations.find(fi => fi.id === id);
-    toast({
-      title: "Collection Initiated (Mock)",
-      description: `You've initiated collection for "${item?.title}". Please arrange pickup.`,
-    });
-    // Optionally, update item state or remove from list
-    // setAvailableDonations(prev => prev.filter(fi => fi.id !== id)); 
+    if (item) {
+      toast({
+        title: "Collection Initiated (Mock)",
+        description: `You've initiated collection for "${item.title}". Please arrange pickup.`,
+      });
+      // setAvailableDonations(prev => prev.filter(fi => fi.id !== id)); 
+    }
   };
 
   return (
@@ -48,7 +48,7 @@ export default function VolunteerDashboardPage() {
               <HandHelping className="h-10 w-10 text-primary" />
               <div>
                 <h1 className="font-headline text-4xl font-bold">Volunteer Dashboard</h1>
-                <p className="text-muted-foreground text-lg">Collect and distribute available food donations.</p>
+                <p className="text-muted-foreground text-lg">Collect and distribute free food donations listed within the last 12 hours.</p>
               </div>
             </div>
             <div className="flex flex-col gap-2 md:flex-row md:gap-3 md:items-center">
@@ -81,9 +81,9 @@ export default function VolunteerDashboardPage() {
             </div>
           ) : (
             <div className="text-center py-10 bg-card rounded-lg shadow">
-              <HeartCrack className="mx-auto h-16 w-16 text-muted-foreground mb-4" />
-              <h2 className="font-headline text-2xl font-semibold mb-2">No Donations Currently Available</h2>
-              <p className="text-muted-foreground">Please check back later for new listings to distribute.</p>
+              <AlertTriangle className="mx-auto h-16 w-16 text-muted-foreground mb-4" /> {/* Changed icon */}
+              <h2 className="font-headline text-2xl font-semibold mb-2">No Fresh Donations Currently Available</h2>
+              <p className="text-muted-foreground">No free items listed in the last 12 hours. Please check back later.</p>
             </div>
           )}
         </div>
