@@ -18,7 +18,7 @@ export default function ManurerDashboardPage() {
 
   useEffect(() => {
     const now = new Date();
-    const twelveHoursInMs = 12 * 60 * 60 * 1000; // 12 hours in milliseconds
+    const twelveHoursInMs = 12 * 60 * 60 * 1000; 
     
     const filteredItems = mockFoodItems.filter(item => {
       const itemAgeInMs = now.getTime() - item.uploadTimestamp.getTime();
@@ -31,7 +31,7 @@ export default function ManurerDashboardPage() {
 
   const handleProcessWaste = (id: string) => {
     const item = availableWaste.find(fi => fi.id === id);
-    if (item) { // Ensure item is found before accessing its properties
+    if (item) { 
       toast({
         title: "Waste Processing Initiated (Mock)",
         description: `You've started processing "${item.title}".`,
@@ -43,18 +43,18 @@ export default function ManurerDashboardPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <AppHeader />
-      <main className="flex-1 p-6 md:p-10">
+      <main className="flex-1 p-4 sm:p-6 md:p-10">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-            <div className="flex items-center gap-4">
-              <Leaf className="h-10 w-10 text-primary" />
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 sm:mb-8">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <Leaf className="h-8 w-8 sm:h-10 sm:w-10 text-primary" />
               <div>
-                <h1 className="font-headline text-4xl font-bold">Organic Manurer Dashboard</h1>
-                <p className="text-muted-foreground text-lg">Process aged (12+ hours) and unclaimed food waste into valuable organic manure.</p>
+                <h1 className="font-headline text-2xl sm:text-3xl md:text-4xl font-bold">Organic Manurer Dashboard</h1>
+                <p className="text-muted-foreground text-base sm:text-lg">Process aged (12+ hours) and unclaimed food waste into valuable organic manure.</p>
               </div>
             </div>
             <Link href="/?showRoles=true" passHref>
-              <Button variant="outline">
+              <Button variant="outline" className="w-full md:w-auto">
                 <Home className="mr-2 h-4 w-4" /> Back to Home
               </Button>
             </Link>
@@ -62,22 +62,22 @@ export default function ManurerDashboardPage() {
           
           <Card className="shadow-lg">
             <CardHeader>
-              <div className="flex items-center gap-3">
-                <PackageSearch className="h-7 w-7 text-primary" />
-                <CardTitle className="font-headline text-2xl">Aged & Unclaimed Food for Processing</CardTitle>
+              <div className="flex items-center gap-2 sm:gap-3">
+                <PackageSearch className="h-6 w-6 sm:h-7 sm:w-7 text-primary" />
+                <CardTitle className="font-headline text-xl sm:text-2xl">Aged & Unclaimed Food for Processing</CardTitle>
               </div>
-              <CardDescription>
+              <CardDescription className="text-sm sm:text-base">
                 These items were listed more than 12 hours ago and have not been claimed. They are available for manure processing.
               </CardDescription>
             </CardHeader>
             <CardContent>
               {isLoading ? (
                  <div className="text-center py-10">
-                  <LoaderIcon className="mx-auto h-12 w-12 animate-spin text-primary mb-4" />
-                  <p className="text-muted-foreground">Loading available items...</p>
+                  <LoaderIcon className="mx-auto h-10 w-10 sm:h-12 sm:w-12 animate-spin text-primary mb-4" />
+                  <p className="text-muted-foreground text-base sm:text-lg">Loading available items...</p>
                 </div>
               ) : availableWaste.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                   {availableWaste.map((item) => (
                     <FoodListItem 
                       key={item.id} 
@@ -89,16 +89,16 @@ export default function ManurerDashboardPage() {
                 </div>
               ) : (
                 <div className="text-center py-10">
-                  <ArchiveRestore className="mx-auto h-16 w-16 text-muted-foreground mb-4" />
-                  <h2 className="font-headline text-2xl font-semibold mb-2">No Aged Food Waste Currently Available</h2>
-                  <p className="text-muted-foreground">Check back later for items older than 12 hours suitable for processing.</p>
+                  <ArchiveRestore className="mx-auto h-12 w-12 sm:h-16 sm:w-16 text-muted-foreground mb-4" />
+                  <h2 className="font-headline text-xl sm:text-2xl font-semibold mb-2">No Aged Food Waste Currently Available</h2>
+                  <p className="text-muted-foreground text-sm sm:text-base">Check back later for items older than 12 hours suitable for processing.</p>
                 </div>
               )}
             </CardContent>
           </Card>
         </div>
       </main>
-       <footer className="py-6 px-6 text-center text-muted-foreground">
+       <footer className="py-4 sm:py-6 px-4 sm:px-6 text-center text-sm text-muted-foreground">
         Food Linker &copy; {new Date().getFullYear()}
       </footer>
     </div>

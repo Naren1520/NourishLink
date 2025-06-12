@@ -18,20 +18,20 @@ export function RoleCard({ icon: Icon, title, description, link, className }: Ro
   return (
     <Card className={cn(
       "shadow-lg hover:shadow-xl transition-all duration-300 ease-out hover:scale-105",
-      "bg-card/80 backdrop-blur-sm", // Added for better appearance over an image
+      "bg-card/80 backdrop-blur-sm flex flex-col", // Added flex flex-col for consistent button placement
       className
     )}>
-      <CardHeader className="items-center text-center">
-        <div className="p-3 rounded-full bg-primary/10 mb-3">
-          <Icon className="h-10 w-10 text-primary" />
+      <CardHeader className="items-center text-center pb-4">
+        <div className="p-2 sm:p-3 rounded-full bg-primary/10 mb-2 sm:mb-3">
+          <Icon className="h-8 w-8 sm:h-10 sm:w-10 text-primary" />
         </div>
-        <CardTitle className="font-headline text-2xl">{title}</CardTitle>
-        <CardDescription className="text-base">{description}</CardDescription>
+        <CardTitle className="font-headline text-xl sm:text-2xl">{title}</CardTitle>
+        <CardDescription className="text-sm sm:text-base leading-relaxed">{description}</CardDescription>
       </CardHeader>
-      <CardContent className="text-center">
-        <Button asChild size="lg" className="w-full">
+      <CardContent className="text-center mt-auto pt-0"> {/* mt-auto to push button to bottom */}
+        <Button asChild size="lg" className="w-full text-sm sm:text-base">
           <Link href={link}>
-            Select Role <ArrowRight className="ml-2 h-5 w-5" />
+            Select Role <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
           </Link>
         </Button>
       </CardContent>

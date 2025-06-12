@@ -16,7 +16,6 @@ const daysAgo = (days: number): Date => {
   return date;
 };
 
-// Simulates items being uploaded at various times
 export const mockFoodItems: FoodItem[] = [
   {
     id: '1',
@@ -29,7 +28,7 @@ export const mockFoodItems: FoodItem[] = [
     contact: 'Event Co. (555-1234)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'sandwiches salads',
-    uploadTimestamp: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours old
+    uploadTimestamp: new Date(Date.now() - 2 * 60 * 60 * 1000), 
     isClaimed: false,
     priceType: 'free',
   },
@@ -44,7 +43,7 @@ export const mockFoodItems: FoodItem[] = [
     contact: 'Conference Organizers (555-5678)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'bakery items',
-    uploadTimestamp: new Date(Date.now() - 5 * 60 * 60 * 1000), // 5 hours old
+    uploadTimestamp: new Date(Date.now() - 5 * 60 * 60 * 1000), 
     isClaimed: false,
     priceType: 'selling',
     priceAmount: 25.00,
@@ -75,7 +74,7 @@ export const mockFoodItems: FoodItem[] = [
     contact: 'Office Admin (555-0001)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'meal boxes office',
-    uploadTimestamp: new Date(Date.now() - 25 * 60 * 60 * 1000), // 25 hours old
+    uploadTimestamp: new Date(Date.now() - 25 * 60 * 60 * 1000), 
     isClaimed: false, 
     priceType: 'free',
   },
@@ -90,7 +89,7 @@ export const mockFoodItems: FoodItem[] = [
     contact: 'Green Farms (555-0002)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'fruits surplus',
-    uploadTimestamp: daysAgo(2), // 2 days old
+    uploadTimestamp: daysAgo(2), 
     isClaimed: false,
     priceType: 'selling',
     priceAmount: 5.00,
@@ -106,7 +105,22 @@ export const mockFoodItems: FoodItem[] = [
     contact: 'Startup Inc. (555-0015)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'catered lunch',
-    uploadTimestamp: new Date(Date.now() - 6 * 60 * 60 * 1000), // 6 hours old
+    uploadTimestamp: new Date(Date.now() - 6 * 60 * 60 * 1000), 
+    isClaimed: false,
+    priceType: 'free',
+  },
+  {
+    id: '7',
+    title: 'Conference Snacks (13hrs old - too old for collector)',
+    description: 'Leftover snacks - chips, cookies, granola bars.',
+    quantity: '2 large bins',
+    pickupLocation: 'Tech Summit Venue, Hall B',
+    pickupDate: 'Yesterday',
+    pickupTime: '06:00 PM',
+    contact: 'Summit Coordinators (555-0020)',
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'conference snacks',
+    uploadTimestamp: new Date(Date.now() - 13 * 60 * 60 * 1000), // 13 hours old
     isClaimed: false,
     priceType: 'free',
   },
@@ -146,25 +160,23 @@ export default function CollectorDashboardPage() {
             description: `You've ${item.priceType === 'selling' ? 'expressed interest in purchasing' : 'claimed'} "${item.title}". Please coordinate pickup.`,
           });
         }
-        // Simulate claiming: remove from list (optional for this prototype)
-        // setDisplayableItems(prev => prev.filter(fi => fi.id !== id));
     }
   };
 
   return (
     <div className="flex flex-col min-h-screen">
       <AppHeader />
-      <main className="flex-1 p-6 md:p-10">
+      <main className="flex-1 p-4 sm:p-6 md:p-10">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-            <div className="flex items-center gap-4">
-              <Truck className="h-10 w-10 text-primary" />
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 sm:mb-8">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <Truck className="h-8 w-8 sm:h-10 sm:w-10 text-primary" />
               <div>
-                <h1 className="font-headline text-4xl font-bold">Food Collector Dashboard</h1>
-                <p className="text-muted-foreground text-lg">Browse and claim/purchase surplus food listed within the last 12 hours.</p>
+                <h1 className="font-headline text-2xl sm:text-3xl md:text-4xl font-bold">Food Collector Dashboard</h1>
+                <p className="text-muted-foreground text-base sm:text-lg">Browse and claim/purchase surplus food listed within the last 12 hours.</p>
               </div>
             </div>
-            <div className="flex flex-col gap-2 md:flex-row md:gap-3 md:items-center">
+            <div className="flex flex-col gap-2 w-full md:w-auto md:flex-row md:gap-3 md:items-center">
                 <Link href="/?showRoles=true" passHref>
                     <Button variant="outline" className="w-full md:w-auto">
                         <Home className="mr-2 h-4 w-4" /> Back to Home
@@ -178,11 +190,11 @@ export default function CollectorDashboardPage() {
 
           {isLoading ? (
             <div className="text-center py-10">
-              <LoaderIcon className="mx-auto h-12 w-12 animate-spin text-primary mb-4" />
-              <p className="text-muted-foreground">Loading fresh food items...</p>
+              <LoaderIcon className="mx-auto h-10 w-10 sm:h-12 sm:w-12 animate-spin text-primary mb-4" />
+              <p className="text-muted-foreground text-base sm:text-lg">Loading fresh food items...</p>
             </div>
           ) : displayableItems.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
               {displayableItems.map((item) => (
                 <FoodListItem 
                   key={item.id} 
@@ -194,23 +206,23 @@ export default function CollectorDashboardPage() {
             </div>
           ) : (
              <div className="text-center py-10 bg-card rounded-lg shadow">
-                <AlertTriangle className="mx-auto h-16 w-16 text-muted-foreground mb-4" />
-                <h2 className="font-headline text-2xl font-semibold mb-2">No Fresh Food Items Currently Available</h2>
-                <p className="text-muted-foreground">No items listed in the last 12 hours. Check back later or see Manurer/Animal Husbandry for older listings.</p>
+                <AlertTriangle className="mx-auto h-12 w-12 sm:h-16 sm:w-16 text-muted-foreground mb-4" />
+                <h2 className="font-headline text-xl sm:text-2xl font-semibold mb-2">No Fresh Food Items Currently Available</h2>
+                <p className="text-muted-foreground text-sm sm:text-base">No items listed in the last 12 hours. Check back later or see Manurer/Animal Husbandry for older listings.</p>
               </div>
           )}
           
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle className="font-headline text-2xl">Waste Management & Manufacturer Connect</CardTitle>
-              <CardDescription>
+              <CardTitle className="font-headline text-xl sm:text-2xl">Waste Management & Manufacturer Connect</CardTitle>
+              <CardDescription className="text-sm sm:text-base">
                 Get AI suggestions for food waste and find organic manufacturers.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto text-sm sm:text-base">
                 <Link href="/waste-suggestion">
-                  <Sparkles className="mr-2 h-5 w-5" /> AI Waste Suggestions
+                  <Sparkles className="mr-2 h-4 w-4 sm:h-5 sm:w-5" /> AI Waste Suggestions
                 </Link>
               </Button>
             </CardContent>
@@ -218,7 +230,7 @@ export default function CollectorDashboardPage() {
 
         </div>
       </main>
-      <footer className="py-6 px-6 text-center text-muted-foreground">
+      <footer className="py-4 sm:py-6 px-4 sm:px-6 text-center text-sm text-muted-foreground">
         Food Linker &copy; {new Date().getFullYear()}
       </footer>
     </div>

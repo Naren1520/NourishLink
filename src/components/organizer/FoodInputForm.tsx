@@ -93,11 +93,11 @@ export function FoodInputForm() {
       pickupDate: format(data.pickupDate, "yyyy-MM-dd"),
       priceAmount: data.priceType === 'selling' && data.priceAmount ? parseFloat(data.priceAmount) : undefined,
     };
-    console.log(submissionData); // Log the processed data
+    console.log(submissionData); 
     toast({
       title: "Food Details Submitted",
       description: (
-        <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
+        <pre className="mt-2 w-full max-w-[300px] sm:max-w-[340px] rounded-md bg-slate-950 p-4 overflow-x-auto">
           <code className="text-white">{JSON.stringify(submissionData, null, 2)}</code>
         </pre>
       ),
@@ -107,7 +107,7 @@ export function FoodInputForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 sm:space-y-8">
         <FormField
           control={form.control}
           name="foodType"
@@ -117,7 +117,7 @@ export function FoodInputForm() {
               <FormControl>
                 <Input placeholder="e.g., Sandwiches, Pasta, Fruits" {...field} />
               </FormControl>
-              <FormDescription>Specify the type of leftover food.</FormDescription>
+              <FormDescription className="text-xs sm:text-sm">Specify the type of leftover food.</FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -131,7 +131,7 @@ export function FoodInputForm() {
               <FormControl>
                 <Input placeholder="e.g., 50 servings, 10 kg" {...field} />
               </FormControl>
-              <FormDescription>Estimated amount of food available.</FormDescription>
+              <FormDescription className="text-xs sm:text-sm">Estimated amount of food available.</FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -141,27 +141,27 @@ export function FoodInputForm() {
           control={form.control}
           name="priceType"
           render={({ field }) => (
-            <FormItem className="space-y-3">
+            <FormItem className="space-y-2 sm:space-y-3">
               <FormLabel>Price Type</FormLabel>
               <FormControl>
                 <RadioGroup
                   onValueChange={field.onChange}
                   defaultValue={field.value}
-                  className="flex flex-col space-y-1 md:flex-row md:space-y-0 md:space-x-4"
+                  className="flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-4"
                 >
-                  <FormItem className="flex items-center space-x-3 space-y-0">
+                  <FormItem className="flex items-center space-x-2 sm:space-x-3 space-y-0">
                     <FormControl>
                       <RadioGroupItem value="free" />
                     </FormControl>
-                    <FormLabel className="font-normal">
+                    <FormLabel className="font-normal text-sm sm:text-base">
                       Free (Donation)
                     </FormLabel>
                   </FormItem>
-                  <FormItem className="flex items-center space-x-3 space-y-0">
+                  <FormItem className="flex items-center space-x-2 sm:space-x-3 space-y-0">
                     <FormControl>
                       <RadioGroupItem value="selling" />
                     </FormControl>
-                    <FormLabel className="font-normal">
+                    <FormLabel className="font-normal text-sm sm:text-base">
                       Selling Price
                     </FormLabel>
                   </FormItem>
@@ -181,11 +181,11 @@ export function FoodInputForm() {
                 <FormLabel>Selling Price (Amount)</FormLabel>
                 <FormControl>
                   <div className="relative">
-                    <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input type="number" placeholder="e.g., 10.00" className="pl-10" {...field} step="0.01" />
+                    <DollarSign className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input type="number" placeholder="e.g., 10.00" className="pl-8 sm:pl-10" {...field} step="0.01" />
                   </div>
                 </FormControl>
-                <FormDescription>Enter the price if selling. Must be 0 or more.</FormDescription>
+                <FormDescription className="text-xs sm:text-sm">Enter the price if selling. Must be 0 or more.</FormDescription>
                 <FormMessage />
               </FormItem>
             )}
@@ -205,7 +205,7 @@ export function FoodInputForm() {
             </FormItem>
           )}
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           <FormField
             control={form.control}
             name="pickupDate"
@@ -255,8 +255,8 @@ export function FoodInputForm() {
                 <FormLabel>Preferred Pickup Time (HH:MM)</FormLabel>
                 <FormControl>
                   <div className="relative">
-                    <Clock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input type="time" className="pl-10" {...field} />
+                    <Clock className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input type="time" className="pl-8 sm:pl-10" {...field} />
                   </div>
                 </FormControl>
                 <FormMessage />
@@ -273,7 +273,7 @@ export function FoodInputForm() {
               <FormControl>
                 <Input placeholder="Your name, phone, or email" {...field} />
               </FormControl>
-              <FormDescription>How collectors can reach you.</FormDescription>
+              <FormDescription className="text-xs sm:text-sm">How collectors can reach you.</FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -288,6 +288,7 @@ export function FoodInputForm() {
                 <Textarea
                   placeholder="Any special instructions or details about the food (e.g., dietary info, packaging)."
                   className="resize-none"
+                  rows={3}
                   {...field}
                 />
               </FormControl>
@@ -295,8 +296,8 @@ export function FoodInputForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" size="lg" className="w-full md:w-auto">
-          <Utensils className="mr-2 h-5 w-5" /> Submit Food Details
+        <Button type="submit" size="lg" className="w-full md:w-auto text-sm sm:text-base">
+          <Utensils className="mr-2 h-4 w-4 sm:h-5 sm:w-5" /> Submit Food Details
         </Button>
       </form>
     </Form>
