@@ -91,7 +91,7 @@ export default function LoginPage() {
           text-center transition-all duration-500 ease-in-out
           ${showContent 
             ? 'mb-4 sm:mb-8' // Margin for header when roles are shown
-            : 'mb-12'       // Margin for header when "Get Started" is shown (~50px)
+            : 'mb-12'       // Margin for header when "Get Started" is shown (~48px)
           }
         `}
       >
