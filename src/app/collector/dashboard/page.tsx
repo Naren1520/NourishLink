@@ -1,3 +1,4 @@
+
 "use client";
 
 import { AppHeader } from '@/components/AppHeader';
@@ -8,7 +9,6 @@ import { Truck, ListFilter, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 
-// Helper function to create past dates
 const daysAgo = (days: number): Date => {
   const date = new Date();
   date.setDate(date.getDate() - days);
@@ -22,18 +22,19 @@ export const mockFoodItems: FoodItem[] = [
     description: 'Freshly made sandwiches (veg & non-veg) and mixed green salads from a corporate lunch event.',
     quantity: 'Approx. 50 units',
     pickupLocation: '123 Business Park, Downtown',
-    pickupDate: 'July 28, 2024', // This is the intended pickup date by collector
+    pickupDate: 'July 28, 2024',
     pickupTime: '03:00 PM',
     contact: 'Event Co. (555-1234)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'sandwiches salads',
-    uploadTimestamp: daysAgo(1), // Uploaded 1 day ago
+    uploadTimestamp: daysAgo(1),
     isClaimed: false,
+    priceType: 'free',
   },
   {
     id: '2',
-    title: 'Leftover Bakery Items',
-    description: 'Assorted pastries, bread, and muffins from a morning conference.',
+    title: 'Leftover Bakery Items (Priced)',
+    description: 'Assorted pastries, bread, and muffins from a morning conference. Available for purchase.',
     quantity: '3 large boxes',
     pickupLocation: 'Grand Convention Hall, City Center',
     pickupDate: 'July 29, 2024',
@@ -41,8 +42,10 @@ export const mockFoodItems: FoodItem[] = [
     contact: 'Conference Organizers (555-5678)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'bakery items',
-    uploadTimestamp: daysAgo(3), // Uploaded 3 days ago
-    isClaimed: false, // Unclaimed, should appear for manurer
+    uploadTimestamp: daysAgo(0.5), // Uploaded half a day ago
+    isClaimed: false,
+    priceType: 'selling',
+    priceAmount: 25.00,
   },
    {
     id: '3',
@@ -55,8 +58,9 @@ export const mockFoodItems: FoodItem[] = [
     contact: 'Wedding Planner (555-8765)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'banquet food',
-    uploadTimestamp: new Date(), // Uploaded today
-    isClaimed: true, // Claimed, should not appear for manurer
+    uploadTimestamp: new Date(), 
+    isClaimed: true, 
+    priceType: 'free',
   },
   {
     id: '4',
@@ -64,17 +68,18 @@ export const mockFoodItems: FoodItem[] = [
     description: 'Sealed meal boxes from an office event three days ago. Still good for processing.',
     quantity: 'Approx. 20 boxes',
     pickupLocation: 'Tech Hub, Suite 404',
-    pickupDate: 'July 25, 2024', // Pickup date was in the past
+    pickupDate: 'July 25, 2024', 
     pickupTime: '05:00 PM',
     contact: 'Office Admin (555-0001)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'meal boxes office',
-    uploadTimestamp: daysAgo(4), // Uploaded 4 days ago
-    isClaimed: false, // Unclaimed, should appear for manurer
+    uploadTimestamp: daysAgo(4), 
+    isClaimed: false, 
+    priceType: 'free',
   },
   {
     id: '5',
-    title: 'Fruit Stand Surplus',
+    title: 'Fruit Stand Surplus (Aged)',
     description: 'Overripe bananas, apples, and oranges. Ideal for composting or animal feed processing.',
     quantity: '5 crates',
     pickupLocation: 'Farmers Market, Stall 12',
@@ -83,12 +88,10 @@ export const mockFoodItems: FoodItem[] = [
     contact: 'Green Farms (555-0002)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'fruits surplus',
-    uploadTimestamp: daysAgo(2), // Uploaded 2 days ago, border case (will be < 2 days ago if time part is earlier today)
-                                 // To ensure it's >2 days for filtering, make it daysAgo(3) or ensure time has passed.
-                                 // Let's make it strictly older:
-    // uploadTimestamp: daysAgo(2.1) // not possible directly, adjust to daysAgo(3)
-    // uploadTimestamp: new Date(new Date().setDate(new Date().getDate() - 2) - 1000 * 60 * 60), // 2 days and 1 hour ago
+    uploadTimestamp: daysAgo(3), // Made it 3 days ago to ensure it's > 2 days for manurer filtering
     isClaimed: false,
+    priceType: 'selling',
+    priceAmount: 5.00,
   },
 ];
 
@@ -96,18 +99,22 @@ export default function CollectorDashboardPage() {
   const { toast } = useToast();
 
   const handleClaimItem = (id: string) => {
-    // In a real app, this would update the backend
     const item = mockFoodItems.find(fi => fi.id === id);
     if (item) {
-        // item.isClaimed = true; // Mock claiming - this won't persist across page loads without state management
         toast({
-          title: "Food Item Claimed (Mock)",
-          description: `You've claimed "${item.title}". Please coordinate pickup.`,
+          title: `Food Item ${item.priceType === 'selling' ? 'Purchase Intent' : 'Claimed'} (Mock)`,
+          description: `You've ${item.priceType === 'selling' ? 'expressed interest in purchasing' : 'claimed'} "${item.title}". Please coordinate pickup.`,
         });
     }
   };
   
-  const displayableItems = mockFoodItems.filter(item => !item.isClaimed && item.uploadTimestamp >= daysAgo(2));
+  // Collector sees items not claimed and not older than 2 days
+  const twoDaysInMs = 2 * 24 * 60 * 60 * 1000;
+  const now = new Date();
+  const displayableItems = mockFoodItems.filter(item => {
+    const itemAgeInMs = now.getTime() - item.uploadTimestamp.getTime();
+    return !item.isClaimed && itemAgeInMs <= twoDaysInMs;
+  });
 
 
   return (
@@ -131,7 +138,12 @@ export default function CollectorDashboardPage() {
           {displayableItems.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
               {displayableItems.map((item) => (
-                <FoodListItem key={item.id} item={item} actionText="Claim Food" onAction={handleClaimItem} />
+                <FoodListItem 
+                  key={item.id} 
+                  item={item} 
+                  actionText={item.priceType === 'selling' ? 'Buy Food' : 'Claim Food'} 
+                  onAction={handleClaimItem} 
+                />
               ))}
             </div>
           ) : (

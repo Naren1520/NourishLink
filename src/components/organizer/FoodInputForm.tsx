@@ -1,3 +1,4 @@
+
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -21,7 +22,8 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { CalendarIcon, Utensils, Clock } from "lucide-react";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { CalendarIcon, Utensils, Clock, DollarSign } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
@@ -45,8 +47,22 @@ const foodInputFormSchema = z.object({
   contactInfo: z.string().min(5, {
     message: "Contact information must be at least 5 characters.",
   }),
+  priceType: z.enum(['free', 'selling'], { 
+    required_error: "Price type is required." 
+  }),
+  priceAmount: z.string().optional(),
   additionalNotes: z.string().optional(),
-});
+}).refine(data => {
+    if (data.priceType === 'selling') {
+      if (!data.priceAmount || data.priceAmount.trim() === "") return false; 
+      const price = parseFloat(data.priceAmount);
+      return !isNaN(price) && price >= 0; 
+    }
+    return true;
+  }, {
+    message: "If 'Selling Price' is selected, a valid non-negative price is required.",
+    path: ['priceAmount'],
+  });
 
 type FoodInputFormValues = z.infer<typeof foodInputFormSchema>;
 
@@ -56,6 +72,8 @@ const defaultValues: Partial<FoodInputFormValues> = {
   pickupAddress: "",
   pickupTime: "12:00",
   contactInfo: "",
+  priceType: 'free',
+  priceAmount: "",
   additionalNotes: "",
 };
 
@@ -67,17 +85,24 @@ export function FoodInputForm() {
     mode: "onChange",
   });
 
+  const priceType = form.watch("priceType");
+
   function onSubmit(data: FoodInputFormValues) {
-    console.log(data);
+    const submissionData = {
+      ...data,
+      pickupDate: format(data.pickupDate, "yyyy-MM-dd"),
+      priceAmount: data.priceType === 'selling' && data.priceAmount ? parseFloat(data.priceAmount) : undefined,
+    };
+    console.log(submissionData); // Log the processed data
     toast({
       title: "Food Details Submitted",
       description: (
         <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
-          <code className="text-white">{JSON.stringify(data, null, 2)}</code>
+          <code className="text-white">{JSON.stringify(submissionData, null, 2)}</code>
         </pre>
       ),
     });
-    form.reset();
+    form.reset(); 
   }
 
   return (
@@ -111,6 +136,62 @@ export function FoodInputForm() {
             </FormItem>
           )}
         />
+        
+        <FormField
+          control={form.control}
+          name="priceType"
+          render={({ field }) => (
+            <FormItem className="space-y-3">
+              <FormLabel>Price Type</FormLabel>
+              <FormControl>
+                <RadioGroup
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                  className="flex flex-col space-y-1 md:flex-row md:space-y-0 md:space-x-4"
+                >
+                  <FormItem className="flex items-center space-x-3 space-y-0">
+                    <FormControl>
+                      <RadioGroupItem value="free" />
+                    </FormControl>
+                    <FormLabel className="font-normal">
+                      Free (Donation)
+                    </FormLabel>
+                  </FormItem>
+                  <FormItem className="flex items-center space-x-3 space-y-0">
+                    <FormControl>
+                      <RadioGroupItem value="selling" />
+                    </FormControl>
+                    <FormLabel className="font-normal">
+                      Selling Price
+                    </FormLabel>
+                  </FormItem>
+                </RadioGroup>
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        {priceType === 'selling' && (
+          <FormField
+            control={form.control}
+            name="priceAmount"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Selling Price (Amount)</FormLabel>
+                <FormControl>
+                  <div className="relative">
+                    <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input type="number" placeholder="e.g., 10.00" className="pl-10" {...field} step="0.01" />
+                  </div>
+                </FormControl>
+                <FormDescription>Enter the price if selling. Must be 0 or more.</FormDescription>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
+
         <FormField
           control={form.control}
           name="pickupAddress"

@@ -1,10 +1,17 @@
+
 "use client";
 
 import { AppHeader } from '@/components/AppHeader';
-import { FoodListItem, type FoodItem } from '@/components/FoodListItem';
+import { FoodListItem, type FoodItem } from '@/components/FoodListItem'; // Import FoodItem type
 import { Button } from '@/components/ui/button';
 import { Users, ListFilter, HeartHandshake } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+
+const daysAgo = (days: number): Date => { // Helper for consistency
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  return date;
+};
 
 const mockRecipientFoodItems: FoodItem[] = [
   {
@@ -17,7 +24,10 @@ const mockRecipientFoodItems: FoodItem[] = [
     pickupTime: '05:00 PM - 07:00 PM',
     contact: 'Food Linker Hub (555-0011)',
     imageUrl: 'https://placehold.co/600x400.png',
-    imageHint: 'meal packets'
+    imageHint: 'meal packets',
+    uploadTimestamp: daysAgo(0), // Added for type consistency
+    isClaimed: false,             // Added for type consistency
+    priceType: 'free',
   },
   {
     id: '102',
@@ -29,7 +39,10 @@ const mockRecipientFoodItems: FoodItem[] = [
     pickupTime: '01:00 PM - 03:00 PM',
     contact: 'Harvest Helpers (555-0022)',
     imageUrl: 'https://placehold.co/600x400.png',
-    imageHint: 'fresh produce'
+    imageHint: 'fresh produce',
+    uploadTimestamp: daysAgo(1), // Added for type consistency
+    isClaimed: false,             // Added for type consistency
+    priceType: 'free',
   },
 ];
 
@@ -43,6 +56,15 @@ export default function RecipientDashboardPage() {
       description: `Your request for "${item?.title}" has been submitted. You'll be notified upon confirmation.`,
     });
   };
+
+  // For recipients, let's assume they only see 'free' items and items not older than 2 days.
+  // And not claimed by others yet. (This part of logic might evolve based on app flow)
+  const twoDaysInMs = 2 * 24 * 60 * 60 * 1000;
+  const now = new Date();
+  const displayableItems = mockRecipientFoodItems.filter(item => {
+    const itemAgeInMs = now.getTime() - item.uploadTimestamp.getTime();
+    return item.priceType === 'free' && !item.isClaimed && itemAgeInMs <= twoDaysInMs;
+  });
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -62,16 +84,16 @@ export default function RecipientDashboardPage() {
             </Button>
           </div>
 
-          {mockRecipientFoodItems.length > 0 ? (
+          {displayableItems.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {mockRecipientFoodItems.map((item) => (
+              {displayableItems.map((item) => (
                 <FoodListItem key={item.id} item={item} actionText="Request Food" onAction={handleRequestItem} />
               ))}
             </div>
           ) : (
-            <div className="text-center py-10">
+            <div className="text-center py-10 bg-card rounded-lg shadow">
               <HeartHandshake className="mx-auto h-16 w-16 text-muted-foreground mb-4" />
-              <h2 className="font-headline text-2xl font-semibold mb-2">No Food Currently Available</h2>
+              <h2 className="font-headline text-2xl font-semibold mb-2">No Free Food Currently Available</h2>
               <p className="text-muted-foreground">Please check back later for new listings.</p>
             </div>
           )}
