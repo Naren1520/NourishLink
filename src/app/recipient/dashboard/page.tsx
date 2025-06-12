@@ -2,12 +2,13 @@
 "use client";
 
 import { AppHeader } from '@/components/AppHeader';
-import { FoodListItem, type FoodItem } from '@/components/FoodListItem'; // Import FoodItem type
+import { FoodListItem, type FoodItem } from '@/components/FoodListItem'; 
 import { Button } from '@/components/ui/button';
-import { Users, ListFilter, HeartHandshake } from 'lucide-react';
+import { Users, ListFilter, HeartHandshake, Home } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
-const daysAgo = (days: number): Date => { // Helper for consistency
+const daysAgo = (days: number): Date => { 
   const date = new Date();
   date.setDate(date.getDate() - days);
   return date;
@@ -25,8 +26,8 @@ const mockRecipientFoodItems: FoodItem[] = [
     contact: 'Food Linker Hub (555-0011)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'meal packets',
-    uploadTimestamp: daysAgo(0), // Added for type consistency
-    isClaimed: false,             // Added for type consistency
+    uploadTimestamp: daysAgo(0), 
+    isClaimed: false,             
     priceType: 'free',
   },
   {
@@ -40,8 +41,8 @@ const mockRecipientFoodItems: FoodItem[] = [
     contact: 'Harvest Helpers (555-0022)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'fresh produce',
-    uploadTimestamp: daysAgo(1), // Added for type consistency
-    isClaimed: false,             // Added for type consistency
+    uploadTimestamp: daysAgo(1), 
+    isClaimed: false,             
     priceType: 'free',
   },
 ];
@@ -57,8 +58,6 @@ export default function RecipientDashboardPage() {
     });
   };
 
-  // For recipients, let's assume they only see 'free' items and items not older than 2 days.
-  // And not claimed by others yet. (This part of logic might evolve based on app flow)
   const twoDaysInMs = 2 * 24 * 60 * 60 * 1000;
   const now = new Date();
   const displayableItems = mockRecipientFoodItems.filter(item => {
@@ -79,9 +78,16 @@ export default function RecipientDashboardPage() {
                 <p className="text-muted-foreground text-lg">Find and request available food donations.</p>
               </div>
             </div>
-            <Button variant="outline">
-              <ListFilter className="mr-2 h-4 w-4" /> Filter Available Food
-            </Button>
+            <div className="flex flex-col gap-2 md:flex-row md:gap-3 md:items-center">
+                <Link href="/" passHref>
+                    <Button variant="outline" className="w-full md:w-auto">
+                        <Home className="mr-2 h-4 w-4" /> Back to Home
+                    </Button>
+                </Link>
+                <Button variant="outline" className="w-full md:w-auto">
+                    <ListFilter className="mr-2 h-4 w-4" /> Filter Available Food
+                </Button>
+            </div>
           </div>
 
           {displayableItems.length > 0 ? (

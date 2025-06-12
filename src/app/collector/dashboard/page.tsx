@@ -5,7 +5,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { FoodListItem, type FoodItem } from '@/components/FoodListItem';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Truck, ListFilter, Sparkles } from 'lucide-react';
+import { Truck, ListFilter, Sparkles, Home } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 
@@ -130,9 +130,16 @@ export default function CollectorDashboardPage() {
                 <p className="text-muted-foreground text-lg">Browse and claim available surplus food items.</p>
               </div>
             </div>
-            <Button variant="outline">
-              <ListFilter className="mr-2 h-4 w-4" /> Filter Listings
-            </Button>
+            <div className="flex flex-col gap-2 md:flex-row md:gap-3 md:items-center">
+                <Link href="/" passHref>
+                    <Button variant="outline" className="w-full md:w-auto">
+                        <Home className="mr-2 h-4 w-4" /> Back to Home
+                    </Button>
+                </Link>
+                <Button variant="outline" className="w-full md:w-auto">
+                    <ListFilter className="mr-2 h-4 w-4" /> Filter Listings
+                </Button>
+            </div>
           </div>
 
           {displayableItems.length > 0 ? (

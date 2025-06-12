@@ -1,13 +1,21 @@
+
 "use client";
 
 import { AppHeader } from '@/components/AppHeader';
 import { FoodListItem, type FoodItem } from '@/components/FoodListItem';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Leaf, PackageSearch, ArchiveRestore } from 'lucide-react';
-import { mockFoodItems } from '@/app/collector/dashboard/page'; // Import the shared mock data
+import { Leaf, PackageSearch, ArchiveRestore, Home, Loader2 as LoaderIcon } from 'lucide-react'; // Renamed Loader2 to avoid conflict if it was defined locally
+import { mockFoodItems } from '@/app/collector/dashboard/page'; 
 import { useToast } from '@/hooks/use-toast';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
+
+// Loader2 component defined here if not globally available or specifically imported
+const Loader2 = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+);
+
 
 export default function ManurerDashboardPage() {
   const { toast } = useToast();
@@ -16,7 +24,6 @@ export default function ManurerDashboardPage() {
 
   useEffect(() => {
     const now = new Date();
-    // Items older than 2 full days (48 hours)
     const twoDaysInMs = 2 * 24 * 60 * 60 * 1000;
     
     const filteredItems = mockFoodItems.filter(item => {
@@ -30,12 +37,10 @@ export default function ManurerDashboardPage() {
 
   const handleProcessWaste = (id: string) => {
     const item = availableWaste.find(fi => fi.id === id);
-    // In a real app, this would trigger a backend process
     toast({
       title: "Waste Processing Initiated (Mock)",
       description: `You've started processing "${item?.title}".`,
     });
-    // Optionally, remove from list or update status locally
     setAvailableWaste(prev => prev.filter(fi => fi.id !== id));
   };
 
@@ -44,12 +49,19 @@ export default function ManurerDashboardPage() {
       <AppHeader />
       <main className="flex-1 p-6 md:p-10">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-4 mb-8">
-            <Leaf className="h-10 w-10 text-primary" />
-            <div>
-              <h1 className="font-headline text-4xl font-bold">Organic Manurer Dashboard</h1>
-              <p className="text-muted-foreground text-lg">Process aged and unclaimed food waste into valuable organic manure.</p>
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+            <div className="flex items-center gap-4">
+              <Leaf className="h-10 w-10 text-primary" />
+              <div>
+                <h1 className="font-headline text-4xl font-bold">Organic Manurer Dashboard</h1>
+                <p className="text-muted-foreground text-lg">Process aged and unclaimed food waste into valuable organic manure.</p>
+              </div>
             </div>
+            <Link href="/" passHref>
+              <Button variant="outline">
+                <Home className="mr-2 h-4 w-4" /> Back to Home
+              </Button>
+            </Link>
           </div>
           
           <Card className="shadow-lg">
@@ -96,8 +108,3 @@ export default function ManurerDashboardPage() {
     </div>
   );
 }
-
-// Minimal Loader2 component if not already available globally
-const Loader2 = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-);
