@@ -108,7 +108,7 @@ export default function LoginPage() {
           transition-all duration-300 ease-out
           ${showContent
             ? 'opacity-0 scale-90 -translate-y-4 max-h-0 pointer-events-none mb-0'
-            : 'opacity-100 scale-100 translate-y-0 max-h-40 mb-6 sm:mb-8 md:mb-12' 
+            : 'opacity-100 scale-100 translate-y-0 max-h-40 mb-10' // Adjusted margin below button
           }
         `}
         style={{ overflow: 'hidden' }}
