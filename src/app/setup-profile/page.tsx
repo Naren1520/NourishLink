@@ -18,7 +18,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { User, Phone, ArrowRight } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+// import { useToast } from "@/hooks/use-toast"; // Removed useToast import
 
 const profileFormSchema = z.object({
   name: z.string().min(2, {
@@ -38,7 +38,7 @@ const defaultValues: Partial<ProfileFormValues> = {
 
 export default function SetupProfilePage() {
   const router = useRouter();
-  const { toast } = useToast();
+  // const { toast } = useToast(); // Removed toast initialization
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
     defaultValues,
@@ -47,14 +47,15 @@ export default function SetupProfilePage() {
 
   function onSubmit(data: ProfileFormValues) {
     console.log("Profile Data Submitted:", data);
-    toast({
-      title: "Profile Information (Mock Submit)",
-      description: (
-        <pre className="mt-2 w-full max-w-[300px] sm:max-w-[340px] rounded-md bg-slate-950 p-4 overflow-x-auto">
-          <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-        </pre>
-      ),
-    });
+    // Toast notification removed
+    // toast({
+    //   title: "Profile Information (Mock Submit)",
+    //   description: (
+    //     <pre className="mt-2 w-full max-w-[300px] sm:max-w-[340px] rounded-md bg-slate-950 p-4 overflow-x-auto">
+    //       <code className="text-white">{JSON.stringify(data, null, 2)}</code>
+    //     </pre>
+    //   ),
+    // });
     // In a real app, you would save this data to a backend or state management
     router.push('/?showRoles=true');
   }
@@ -117,3 +118,4 @@ export default function SetupProfilePage() {
     </Card>
   );
 }
+
