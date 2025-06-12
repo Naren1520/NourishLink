@@ -1,5 +1,6 @@
+
 import Link from 'next/link';
-import { Package2, Home, Users, Truck, Building2, Sparkles } from 'lucide-react';
+import { Package2, Home, Users, Truck, Building2, Sparkles, Leaf } from 'lucide-react';
 
 export function AppHeader() {
   return (
@@ -9,7 +10,7 @@ export function AppHeader() {
           <Package2 className="h-6 w-6 text-primary" />
           <span className="font-headline text-xl font-bold">Food Linker</span>
         </Link>
-        <nav className="flex items-center gap-4 text-sm lg:gap-6">
+        <nav className="flex items-center gap-3 text-sm lg:gap-5">
           <Link href="/" className="text-muted-foreground transition-colors hover:text-foreground flex items-center gap-1">
             <Home className="h-4 w-4" /> Login
           </Link>
@@ -21,6 +22,9 @@ export function AppHeader() {
           </Link>
           <Link href="/recipient/dashboard" className="text-muted-foreground transition-colors hover:text-foreground flex items-center gap-1">
             <Users className="h-4 w-4" /> Recipient
+          </Link>
+          <Link href="/manurer/dashboard" className="text-muted-foreground transition-colors hover:text-foreground flex items-center gap-1">
+            <Leaf className="h-4 w-4" /> Manurer
           </Link>
           <Link href="/waste-suggestion" className="text-muted-foreground transition-colors hover:text-foreground flex items-center gap-1">
             <Sparkles className="h-4 w-4" /> AI Suggestion
