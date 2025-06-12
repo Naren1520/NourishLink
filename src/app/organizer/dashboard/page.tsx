@@ -20,7 +20,7 @@ export default function OrganizerDashboardPage() {
                 <p className="text-muted-foreground text-lg">Input details of expected leftover food from your events.</p>
               </div>
             </div>
-            <Link href="/" passHref>
+            <Link href="/?showRoles=true" passHref>
               <Button variant="outline">
                 <Home className="mr-2 h-4 w-4" /> Back to Home
               </Button>

@@ -79,7 +79,7 @@ export default function RecipientDashboardPage() {
               </div>
             </div>
             <div className="flex flex-col gap-2 md:flex-row md:gap-3 md:items-center">
-                <Link href="/" passHref>
+                <Link href="/?showRoles=true" passHref>
                     <Button variant="outline" className="w-full md:w-auto">
                         <Home className="mr-2 h-4 w-4" /> Back to Home
                     </Button>

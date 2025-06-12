@@ -57,7 +57,7 @@ export default function ManurerDashboardPage() {
                 <p className="text-muted-foreground text-lg">Process aged and unclaimed food waste into valuable organic manure.</p>
               </div>
             </div>
-            <Link href="/" passHref>
+            <Link href="/?showRoles=true" passHref>
               <Button variant="outline">
                 <Home className="mr-2 h-4 w-4" /> Back to Home
               </Button>

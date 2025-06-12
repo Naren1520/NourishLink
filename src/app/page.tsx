@@ -1,13 +1,19 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { RoleCard } from '@/components/RoleCard';
 import { Button } from '@/components/ui/button';
 import { Building2, Truck, Users, Package2, ArrowRight, Leaf } from 'lucide-react';
 
 export default function LoginPage() {
-  const [showContent, setShowContent] = useState(false);
+  const searchParams = useSearchParams();
+  const showRolesParam = searchParams.get('showRoles');
+
+  // Initialize showContent based on the query parameter
+  // If showRoles=true is in URL, start with content shown
+  const [showContent, setShowContent] = useState(showRolesParam === 'true');
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-background to-muted/50 p-6 overflow-hidden">
