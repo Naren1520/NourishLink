@@ -9,11 +9,13 @@ export interface FoodItem {
   description: string;
   quantity: string;
   pickupLocation: string;
-  pickupDate: string;
+  pickupDate: string; // Represents the intended pickup date
   pickupTime: string;
   contact: string;
   imageUrl?: string;
   imageHint?: string;
+  uploadTimestamp: Date; // Date and time when the item was listed
+  isClaimed: boolean;    // Whether the item has been claimed by a collector/recipient
 }
 
 interface FoodListItemProps {
