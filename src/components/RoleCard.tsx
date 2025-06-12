@@ -1,8 +1,10 @@
+
 import type { LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface RoleCardProps {
   icon: LucideIcon;
@@ -14,7 +16,10 @@ interface RoleCardProps {
 
 export function RoleCard({ icon: Icon, title, description, link, className }: RoleCardProps) {
   return (
-    <Card className={`shadow-lg hover:shadow-xl transition-shadow duration-300 ${className}`}>
+    <Card className={cn(
+      "shadow-lg hover:shadow-xl transition-all duration-300 ease-out hover:scale-105",
+      className
+    )}>
       <CardHeader className="items-center text-center">
         <div className="p-3 rounded-full bg-primary/10 mb-3">
           <Icon className="h-10 w-10 text-primary" />

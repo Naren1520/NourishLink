@@ -5,7 +5,60 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { RoleCard } from '@/components/RoleCard';
 import { Button } from '@/components/ui/button';
-import { Building2, Truck, Users, Package2, ArrowRight, Leaf, HandHelping, PawPrint } from 'lucide-react';
+import { Building2, Truck, Users, Package2, ArrowRight, Leaf, HandHelping, PawPrint, LucideIcon } from 'lucide-react';
+
+interface RoleData {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  link: string;
+  animationDelay: string;
+}
+
+const rolesData: RoleData[] = [
+  {
+    icon: Building2,
+    title: "Event Organiser",
+    description: "Manage leftover food from your events and connect with collectors.",
+    link: "/organizer/dashboard",
+    animationDelay: "delay-[150ms]",
+  },
+  {
+    icon: Truck,
+    title: "Food Collector",
+    description: "Collect surplus food and link with recipients or manufacturers.",
+    link: "/collector/dashboard",
+    animationDelay: "delay-[200ms]",
+  },
+  {
+    icon: Users,
+    title: "Food Recipient",
+    description: "Find and receive available food donations in your area.",
+    link: "/recipient/dashboard",
+    animationDelay: "delay-[250ms]",
+  },
+  {
+    icon: Leaf,
+    title: "Organic Manurer",
+    description: "Transform food waste (12+ hours old) into valuable organic manure.",
+    link: "/manurer/dashboard",
+    animationDelay: "delay-[300ms]",
+  },
+  {
+    icon: HandHelping,
+    title: "Volunteer",
+    description: "Collect food donations and distribute them to those in need.",
+    link: "/volunteer/dashboard",
+    animationDelay: "delay-[350ms]",
+  },
+  {
+    icon: PawPrint,
+    title: "Animal Husbandry",
+    description: "Buy food items (within 3 days of sale) for animal feed.",
+    link: "/animal-husbandry/dashboard",
+    animationDelay: "delay-[400ms]",
+  },
+];
 
 export default function LoginPage() {
   const searchParams = useSearchParams();
@@ -33,6 +86,7 @@ export default function LoginPage() {
         <p className="font-headline text-xl sm:text-3xl text-foreground">Save Food. Share Hope.</p>
       </header>
 
+      {/* Get Started Button Container */}
       <div
         className={`
           text-center
@@ -54,65 +108,35 @@ export default function LoginPage() {
         </Button>
       </div>
 
+      {/* Roles and Footer Container */}
       <div
         className={`
-          w-full max-w-7xl 
-          transform transition-all duration-700 ease-in-out
+          w-full max-w-7xl
+          transition-[max-height,opacity] duration-500 ease-in-out
           ${showContent
-            ? 'opacity-100 translate-y-0 delay-150 max-h-[90vh] sm:max-h-[800px]' 
-            : 'opacity-0 translate-y-10 pointer-events-none max-h-0'
+            ? 'opacity-100 delay-100 max-h-[90vh] sm:max-h-[800px]' 
+            : 'opacity-0 max-h-0 pointer-events-none'
           }
         `}
         style={{ overflow: 'hidden' }}
       >
-        {showContent && (
+        {showContent && ( // Conditionally render main content to allow transitions
           <main className="w-full">
-            <h2 className="font-headline text-2xl sm:text-3xl font-semibold text-center mb-6 sm:mb-8 text-foreground">
+            <h2 className="font-headline text-2xl sm:text-3xl font-semibold text-center mb-6 sm:mb-8 text-foreground
+                           transform transition-all duration-500 ease-out ${showContent ? 'opacity-100 translate-y-0 delay-[100ms]' : 'opacity-0 translate-y-4'}">
               Choose Your Role
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              <RoleCard
-                icon={Building2}
-                title="Event Organiser"
-                description="Manage leftover food from your events and connect with collectors."
-                link="/organizer/dashboard"
-                className="bg-card"
-              />
-              <RoleCard
-                icon={Truck}
-                title="Food Collector"
-                description="Collect surplus food and link with recipients or manufacturers."
-                link="/collector/dashboard"
-                className="bg-card"
-              />
-              <RoleCard
-                icon={Users}
-                title="Food Recipient"
-                description="Find and receive available food donations in your area."
-                link="/recipient/dashboard"
-                className="bg-card"
-              />
-              <RoleCard
-                icon={Leaf}
-                title="Organic Manurer"
-                description="Transform 2-day-old food and waste into valuable organic manure."
-                link="/manurer/dashboard"
-                className="bg-card"
-              />
-              <RoleCard
-                icon={HandHelping}
-                title="Volunteer"
-                description="Collect food donations and distribute them to those in need."
-                link="/volunteer/dashboard"
-                className="bg-card"
-              />
-              <RoleCard
-                icon={PawPrint}
-                title="Animal Husbandry"
-                description="Buy food items (within 3 days of sale) for animal feed."
-                link="/animal-husbandry/dashboard"
-                className="bg-card"
-              />
+              {rolesData.map((role) => (
+                <RoleCard
+                  key={role.title}
+                  icon={role.icon}
+                  title={role.title}
+                  description={role.description}
+                  link={role.link}
+                  className={`bg-card transform transition-all duration-500 ease-out ${role.animationDelay} ${showContent ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-95'}`}
+                />
+              ))}
             </div>
           </main>
         )}
@@ -121,9 +145,9 @@ export default function LoginPage() {
       <footer
         className={`
           mt-auto pt-6 sm:pt-8 text-center text-muted-foreground
-          transform transition-all duration-700 ease-in-out
+          transform transition-all duration-500 ease-in-out
           ${showContent
-            ? 'opacity-100 translate-y-0 delay-150'
+            ? 'opacity-100 translate-y-0 delay-[600ms]' // Delay after the last card
             : 'opacity-0 translate-y-10 pointer-events-none'
           }
         `}
