@@ -90,8 +90,8 @@ export default function LoginPage() {
         className={`
           text-center transition-all duration-500 ease-in-out
           ${showContent 
-            ? 'mb-4 sm:mb-8 flex-grow-0' 
-            : 'mb-8 sm:mb-12 flex-grow flex flex-col justify-center'
+            ? 'mb-4 sm:mb-8' // Margin for header when roles are shown
+            : 'mb-12'       // Margin for header when "Get Started" is shown (~50px)
           }
         `}
       >
@@ -108,7 +108,7 @@ export default function LoginPage() {
           transition-all duration-300 ease-out
           ${showContent
             ? 'opacity-0 scale-90 -translate-y-4 max-h-0 pointer-events-none mb-0'
-            : 'opacity-100 scale-100 translate-y-0 max-h-40 mb-6 sm:mb-8 md:mb-12'
+            : 'opacity-100 scale-100 translate-y-0 max-h-40 mb-6 sm:mb-8 md:mb-12' 
           }
         `}
         style={{ overflow: 'hidden' }}
