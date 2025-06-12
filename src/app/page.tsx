@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter } from 'next/navigation'; // Import useRouter
 import { RoleCard } from '@/components/RoleCard';
 import { Button } from '@/components/ui/button';
 import { Building2, Truck, Users, Package2, ArrowRight, Leaf, HandHelping, PawPrint, LucideIcon } from 'lucide-react';
@@ -62,6 +62,7 @@ const rolesData: RoleData[] = [
 
 export default function LoginPage() {
   const searchParams = useSearchParams();
+  const router = useRouter(); // Initialize useRouter
   const showRolesParam = searchParams.get('showRoles');
 
   const [showContent, setShowContent] = useState(showRolesParam === 'true');
@@ -71,6 +72,10 @@ export default function LoginPage() {
       setShowContent(true);
     }
   }, [showRolesParam, showContent]);
+
+  const handleGetStarted = () => {
+    router.push('/setup-profile'); // Navigate to the new setup-profile page
+  };
 
   return (
     <div className="relative flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 overflow-hidden">
@@ -110,7 +115,7 @@ export default function LoginPage() {
       >
         <Button
           size="lg"
-          onClick={() => setShowContent(true)}
+          onClick={handleGetStarted} // Updated onClick handler
           className="font-headline text-md sm:text-lg md:text-xl px-5 py-3 sm:px-6 sm:py-4 md:px-8 md:py-6 shadow-lg"
           aria-label="Get started with Food Linker"
         >
