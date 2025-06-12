@@ -126,7 +126,7 @@ export default function CollectorDashboardPage() {
             <div className="flex items-center gap-4">
               <Truck className="h-10 w-10 text-primary" />
               <div>
-                <h1 className="font-headline text-4xl font-bold">Collector Dashboard</h1>
+                <h1 className="font-headline text-4xl font-bold">Food Collector Dashboard</h1>
                 <p className="text-muted-foreground text-lg">Browse and claim available surplus food items.</p>
               </div>
             </div>

@@ -81,7 +81,7 @@ export default function LoginPage() {
               />
               <RoleCard
                 icon={Truck}
-                title="Waste Food Collector"
+                title="Food Collector"
                 description="Collect surplus food and link with recipients or manufacturers."
                 link="/collector/dashboard"
                 className="bg-card"
