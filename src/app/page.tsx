@@ -87,19 +87,20 @@ export default function LoginPage() {
       <div className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/70 to-muted/80 z-[-10]" />
       
       <header
-        className={`
-          text-center transition-all duration-500 ease-in-out
+        className={`text-center transition-all duration-500 ease-in-out
           ${showContent 
-            ? 'mb-4 sm:mb-8' // Margin for header when roles are shown
-            : 'mb-12'       // Margin for header when "Get Started" is shown (~48px)
+            ? 'mb-4 sm:mb-8'  // Margin for header when roles are shown
+            : 'flex flex-col justify-center flex-grow' // Header itself grows and centers its content vertically
           }
         `}
       >
-        <div className="inline-flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
-          <Package2 className="h-10 w-10 sm:h-12 md:h-16 md:w-16 text-primary" />
-          <h1 className="font-headline text-3xl sm:text-4xl md:text-6xl font-bold text-primary">Food Linker</h1>
+        <div> {/* This div ensures the logo group is treated as a single block for flex centering */}
+          <div className="inline-flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+            <Package2 className="h-10 w-10 sm:h-12 md:h-16 md:w-16 text-primary" />
+            <h1 className="font-headline text-3xl sm:text-4xl md:text-6xl font-bold text-primary">Food Linker</h1>
+          </div>
+          <p className="font-headline text-lg sm:text-xl md:text-3xl text-foreground">Save Food. Share Hope.</p>
         </div>
-        <p className="font-headline text-lg sm:text-xl md:text-3xl text-foreground">Save Food. Share Hope.</p>
       </header>
 
       <div
@@ -108,7 +109,7 @@ export default function LoginPage() {
           transition-all duration-300 ease-out
           ${showContent
             ? 'opacity-0 scale-90 -translate-y-4 max-h-0 pointer-events-none mb-0'
-            : 'opacity-100 scale-100 translate-y-0 max-h-40 mb-10' // Adjusted margin below button
+            : 'opacity-100 scale-100 translate-y-0 max-h-40 mt-12 mb-10' // mt-12 for space from centered logo, mb-10 for space below button
           }
         `}
         style={{ overflow: 'hidden' }}
@@ -162,7 +163,7 @@ export default function LoginPage() {
           transform transition-all duration-500 ease-in-out
           ${showContent
             ? 'opacity-100 translate-y-0 delay-[600ms]'
-            : 'opacity-0 translate-y-10 pointer-events-none'
+            : 'opacity-0 translate-y-10 pointer-events-none' // Still hidden in initial view
           }
         `}
       >
