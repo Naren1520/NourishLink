@@ -9,22 +9,15 @@ import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 
-const daysAgo = (days: number): Date => { 
-  const date = new Date();
-  date.setDate(date.getDate() - days);
-  return date;
-};
-
-// Example mock data for recipients. In a real app, this would come from a backend.
-// This data is specific to what recipients might see.
-const mockRecipientFoodItems: FoodItem[] = [
+// Example mock data for recipients. This data is specific to what recipients might see.
+const mockRecipientFoodItems: FoodItem[] = [ // Ensure this uses the global mockFoodItems or has similar items
   {
     id: '101',
-    title: 'Community Meal Packets (Fresh)',
+    title: 'Community Meal Packets (Fresh - 2hrs old)',
     description: 'Balanced meal packets suitable for individuals and families, collected from various events.',
     quantity: 'Approx. 100 packets',
     pickupLocation: 'Central Distribution Hub, 50 Community Drive',
-    pickupDate: 'July 28, 2024',
+    pickupDate: 'Today',
     pickupTime: '05:00 PM - 07:00 PM',
     contact: 'Food Linker Hub (555-0011)',
     imageUrl: 'https://placehold.co/600x400.png',
@@ -35,22 +28,22 @@ const mockRecipientFoodItems: FoodItem[] = [
   },
   {
     id: '102',
-    title: 'Fresh Produce Box (Slightly Older)',
+    title: 'Fresh Produce Box (Very Old - Filtered Out)',
     description: 'Boxes of assorted fresh fruits and vegetables.',
     quantity: '20 boxes available',
     pickupLocation: 'Green Grocer Collection Point, 77 Harvest Lane',
-    pickupDate: 'July 29, 2024',
+    pickupDate: 'Yesterday',
     pickupTime: '01:00 PM - 03:00 PM',
     contact: 'Harvest Helpers (555-0022)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'fresh produce',
-    uploadTimestamp: new Date(Date.now() - 14 * 60 * 60 * 1000), // 14 hours old (will be filtered out)
+    uploadTimestamp: new Date(Date.now() - 14 * 60 * 60 * 1000), // 14 hours old (will be filtered out by current logic)
     isClaimed: false,             
     priceType: 'free',
   },
    {
     id: '103',
-    title: 'Morning Bakery Surplus',
+    title: 'Morning Bakery Surplus (5hrs old)',
     description: 'Freshly baked goods available for immediate pickup.',
     quantity: '1 large box',
     pickupLocation: 'Corner Bakery, Main Street',
@@ -59,7 +52,7 @@ const mockRecipientFoodItems: FoodItem[] = [
     contact: 'Bakery Manager (555-0033)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'bakery goods',
-    uploadTimestamp: new Date(Date.now() - 1 * 60 * 60 * 1000), // 1 hour old
+    uploadTimestamp: new Date(Date.now() - 5 * 60 * 60 * 1000), // 5 hours old
     isClaimed: false,             
     priceType: 'free',
   }
@@ -71,9 +64,10 @@ export default function RecipientDashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
   
   useEffect(() => {
-    // Recipients see free items, not claimed, and not older than 12 hours
     const twelveHoursInMs = 12 * 60 * 60 * 1000;
     const now = new Date();
+    // For demonstration, let's assume mockRecipientFoodItems represents the full pool available for recipients
+    // In a real app, this would come from a shared data source
     const filteredItems = mockRecipientFoodItems.filter(item => {
       const itemAgeInMs = now.getTime() - item.uploadTimestamp.getTime();
       return item.priceType === 'free' && !item.isClaimed && itemAgeInMs <= twelveHoursInMs;
@@ -86,10 +80,21 @@ export default function RecipientDashboardPage() {
   const handleRequestItem = (id: string) => {
     const item = displayableItems.find(fi => fi.id === id);
     if (item) {
-      toast({
-        title: "Food Request Sent (Mock)",
-        description: `Your request for "${item.title}" has been submitted. You'll be notified upon confirmation.`,
-      });
+      const now = new Date();
+      const itemAgeInMs = now.getTime() - item.uploadTimestamp.getTime();
+      const itemAgeInHours = itemAgeInMs / (1000 * 60 * 60);
+
+      if (itemAgeInHours > 4 && itemAgeInHours <= 12) {
+        toast({
+          title: "Confirmation Required",
+          description: `Confirmation requested from Event Organizer for "${item.title}". You will be notified of its availability.`,
+        });
+      } else {
+        toast({
+          title: "Food Request Sent (Mock)",
+          description: `Your request for "${item.title}" has been submitted. You'll be notified upon confirmation.`,
+        });
+      }
       // setDisplayableItems(prev => prev.filter(fi => fi.id !== id));
     }
   };

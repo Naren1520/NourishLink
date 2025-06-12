@@ -8,7 +8,7 @@ import { HandHelping, ListFilter, HeartCrack, Home, Loader2 as LoaderIcon, Alert
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { mockFoodItems } from '@/app/collector/dashboard/page'; // Using global mock data
+import { mockFoodItems } from '@/app/collector/dashboard/page'; // Using global mock data for broader initial selection
 
 export default function VolunteerDashboardPage() {
   const { toast } = useToast();
@@ -16,10 +16,9 @@ export default function VolunteerDashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Volunteers see free items not claimed and not older than 12 hours
     const twelveHoursInMs = 12 * 60 * 60 * 1000;
     const now = new Date();
-    const filteredItems = mockFoodItems.filter(item => { // Using mockFoodItems from collector for broader selection
+    const filteredItems = mockFoodItems.filter(item => { 
       const itemAgeInMs = now.getTime() - item.uploadTimestamp.getTime();
       return item.priceType === 'free' && !item.isClaimed && itemAgeInMs <= twelveHoursInMs;
     });
@@ -30,10 +29,21 @@ export default function VolunteerDashboardPage() {
   const handleCollectItem = (id: string) => {
     const item = availableDonations.find(fi => fi.id === id);
     if (item) {
-      toast({
-        title: "Collection Initiated (Mock)",
-        description: `You've initiated collection for "${item.title}". Please arrange pickup.`,
-      });
+      const now = new Date();
+      const itemAgeInMs = now.getTime() - item.uploadTimestamp.getTime();
+      const itemAgeInHours = itemAgeInMs / (1000 * 60 * 60);
+
+      if (itemAgeInHours > 4 && itemAgeInHours <= 12) {
+        toast({
+          title: "Confirmation Required",
+          description: `Confirmation requested from Event Organizer for "${item.title}". You will be notified of its availability.`,
+        });
+      } else {
+        toast({
+          title: "Collection Initiated (Mock)",
+          description: `You've initiated collection for "${item.title}". Please arrange pickup.`,
+        });
+      }
       // setAvailableDonations(prev => prev.filter(fi => fi.id !== id)); 
     }
   };
@@ -81,7 +91,7 @@ export default function VolunteerDashboardPage() {
             </div>
           ) : (
             <div className="text-center py-10 bg-card rounded-lg shadow">
-              <AlertTriangle className="mx-auto h-16 w-16 text-muted-foreground mb-4" /> {/* Changed icon */}
+              <AlertTriangle className="mx-auto h-16 w-16 text-muted-foreground mb-4" />
               <h2 className="font-headline text-2xl font-semibold mb-2">No Fresh Donations Currently Available</h2>
               <p className="text-muted-foreground">No free items listed in the last 12 hours. Please check back later.</p>
             </div>
