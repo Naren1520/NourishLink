@@ -18,6 +18,7 @@ export function RoleCard({ icon: Icon, title, description, link, className }: Ro
   return (
     <Card className={cn(
       "shadow-lg hover:shadow-xl transition-all duration-300 ease-out hover:scale-105",
+      "bg-card/80 backdrop-blur-sm", // Added for better appearance over an image
       className
     )}>
       <CardHeader className="items-center text-center">

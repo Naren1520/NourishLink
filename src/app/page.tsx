@@ -73,7 +73,14 @@ export default function LoginPage() {
   }, [showRolesParam, showContent]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-background to-muted/50 p-6 overflow-hidden">
+    <div className="relative flex flex-col items-center justify-center min-h-screen p-6 overflow-hidden">
+      <div
+        className="absolute inset-0 bg-cover bg-center z-[-20]"
+        style={{ backgroundImage: "url('https://placehold.co/1920x1080.png')" }}
+        data-ai-hint="nature food background"
+      />
+      <div className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/70 to-muted/80 z-[-10]" />
+      
       <header
         className={`text-center transition-all duration-500 ease-in-out ${
           showContent ? 'mb-4 sm:mb-8' : 'mb-12'
@@ -134,7 +141,7 @@ export default function LoginPage() {
                   title={role.title}
                   description={role.description}
                   link={role.link}
-                  className={`bg-card transform transition-all duration-500 ease-out ${role.animationDelay} ${showContent ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-95'}`}
+                  className={`bg-card/80 backdrop-blur-sm transform transition-all duration-500 ease-out ${role.animationDelay} ${showContent ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-95'}`}
                 />
               ))}
             </div>
@@ -144,7 +151,7 @@ export default function LoginPage() {
 
       <footer
         className={`
-          mt-auto pt-6 sm:pt-8 text-center text-muted-foreground
+          mt-auto pt-6 sm:pt-8 text-center text-foreground/80
           transform transition-all duration-500 ease-in-out
           ${showContent
             ? 'opacity-100 translate-y-0 delay-[600ms]' // Delay after the last card
