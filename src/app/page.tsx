@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { RoleCard } from '@/components/RoleCard';
 import { Button } from '@/components/ui/button';
-import { Building2, Truck, Users, Package2, ArrowRight, Leaf } from 'lucide-react';
+import { Building2, Truck, Users, Package2, ArrowRight, Leaf, HandHelping } from 'lucide-react';
 
 export default function LoginPage() {
   const searchParams = useSearchParams();
@@ -14,6 +14,13 @@ export default function LoginPage() {
   // Initialize showContent based on the query parameter
   // If showRoles=true is in URL, start with content shown
   const [showContent, setShowContent] = useState(showRolesParam === 'true');
+
+  useEffect(() => {
+    // If the query param is present and we haven't shown content yet, show it.
+    if (showRolesParam === 'true' && !showContent) {
+      setShowContent(true);
+    }
+  }, [showRolesParam, showContent]);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-background to-muted/50 p-6 overflow-hidden">
@@ -55,10 +62,10 @@ export default function LoginPage() {
       {/* Roles Section - Animates in */}
       <div
         className={`
-          w-full max-w-6xl 
+          w-full max-w-7xl 
           transform transition-all duration-700 ease-in-out
           ${showContent
-            ? 'opacity-100 translate-y-0 delay-150 max-h-[80vh] sm:max-h-[700px]' // Max height for content
+            ? 'opacity-100 translate-y-0 delay-150 max-h-[90vh] sm:max-h-[700px]' // Max height for content
             : 'opacity-0 translate-y-10 pointer-events-none max-h-0' // Start hidden and below, collapse space
           }
         `}
@@ -71,7 +78,7 @@ export default function LoginPage() {
             <h2 className="font-headline text-2xl sm:text-3xl font-semibold text-center mb-6 sm:mb-8 text-foreground">
               Choose Your Role
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 sm:gap-8">
               <RoleCard
                 icon={Building2}
                 title="Event Organiser"
@@ -99,6 +106,13 @@ export default function LoginPage() {
                 description="Transform 2-day-old food and waste into valuable organic manure."
                 link="/manurer/dashboard"
                 className="bg-card"
+              />
+              <RoleCard
+                icon={HandHelping}
+                title="Volunteer"
+                description="Collect food donations and distribute them to those in need."
+                link="/volunteer/dashboard"
+                className="bg-card lg:col-span-1 xl:col-auto sm:col-span-2" 
               />
             </div>
           </main>
