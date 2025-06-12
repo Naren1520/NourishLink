@@ -7,7 +7,7 @@ export function AppHeader() {
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <Package2 className="h-6 w-6 text-primary" />
-          <span className="font-headline text-xl font-bold">Save Food</span>
+          <span className="font-headline text-xl font-bold">Food Linker</span>
         </Link>
         <nav className="flex items-center gap-4 text-sm lg:gap-6">
           <Link href="/" className="text-muted-foreground transition-colors hover:text-foreground flex items-center gap-1">

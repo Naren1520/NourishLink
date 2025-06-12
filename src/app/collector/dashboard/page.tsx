@@ -101,7 +101,7 @@ export default function CollectorDashboardPage() {
         </div>
       </main>
       <footer className="py-6 px-6 text-center text-muted-foreground">
-        NourishLink &copy; {new Date().getFullYear()}
+        Food Linker &copy; {new Date().getFullYear()}
       </footer>
     </div>
   );

@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'NourishLink',
+  title: 'Food Linker',
   description: 'Connecting food surplus to those in need and organic manufacturers.',
 };
 

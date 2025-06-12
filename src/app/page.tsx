@@ -7,7 +7,7 @@ export default function LoginPage() {
       <header className="mb-12 text-center">
         <div className="inline-flex items-center gap-3 mb-4">
           <Package2 className="h-16 w-16 text-primary" />
-          <h1 className="font-headline text-6xl font-bold text-primary">NourishLink</h1>
+          <h1 className="font-headline text-6xl font-bold text-primary">Food Linker</h1>
         </div>
         <p className="font-headline text-3xl text-foreground">Save Food. Share Hope.</p>
       </header>
@@ -40,7 +40,7 @@ export default function LoginPage() {
       </main>
 
       <footer className="mt-12 text-center text-muted-foreground">
-        <p>&copy; {new Date().getFullYear()} NourishLink. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Food Linker. All rights reserved.</p>
       </footer>
     </div>
   );

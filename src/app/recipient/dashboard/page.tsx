@@ -15,7 +15,7 @@ const mockRecipientFoodItems: FoodItem[] = [
     pickupLocation: 'Central Distribution Hub, 50 Community Drive',
     pickupDate: 'July 28, 2024',
     pickupTime: '05:00 PM - 07:00 PM',
-    contact: 'NourishLink Hub (555-0011)',
+    contact: 'Food Linker Hub (555-0011)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'meal packets'
   },
@@ -78,7 +78,7 @@ export default function RecipientDashboardPage() {
         </div>
       </main>
        <footer className="py-6 px-6 text-center text-muted-foreground">
-        NourishLink &copy; {new Date().getFullYear()}
+        Food Linker &copy; {new Date().getFullYear()}
       </footer>
     </div>
   );
