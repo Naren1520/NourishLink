@@ -5,17 +5,11 @@ import { AppHeader } from '@/components/AppHeader';
 import { FoodListItem, type FoodItem } from '@/components/FoodListItem';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Leaf, PackageSearch, ArchiveRestore, Home, Loader2 as LoaderIcon } from 'lucide-react'; // Renamed Loader2 to avoid conflict if it was defined locally
+import { Leaf, PackageSearch, ArchiveRestore, Home, Loader2 as LoaderIcon } from 'lucide-react';
 import { mockFoodItems } from '@/app/collector/dashboard/page'; 
 import { useToast } from '@/hooks/use-toast';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-
-// Loader2 component defined here if not globally available or specifically imported
-const Loader2 = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-);
-
 
 export default function ManurerDashboardPage() {
   const { toast } = useToast();
@@ -24,11 +18,11 @@ export default function ManurerDashboardPage() {
 
   useEffect(() => {
     const now = new Date();
-    const twoDaysInMs = 2 * 24 * 60 * 60 * 1000;
+    const twelveHoursInMs = 12 * 60 * 60 * 1000; // 12 hours in milliseconds
     
     const filteredItems = mockFoodItems.filter(item => {
       const itemAgeInMs = now.getTime() - item.uploadTimestamp.getTime();
-      return !item.isClaimed && itemAgeInMs > twoDaysInMs;
+      return !item.isClaimed && itemAgeInMs > twelveHoursInMs;
     });
     setAvailableWaste(filteredItems);
     setIsLoading(false);
@@ -37,11 +31,13 @@ export default function ManurerDashboardPage() {
 
   const handleProcessWaste = (id: string) => {
     const item = availableWaste.find(fi => fi.id === id);
-    toast({
-      title: "Waste Processing Initiated (Mock)",
-      description: `You've started processing "${item?.title}".`,
-    });
-    setAvailableWaste(prev => prev.filter(fi => fi.id !== id));
+    if (item) { // Ensure item is found before accessing its properties
+      toast({
+        title: "Waste Processing Initiated (Mock)",
+        description: `You've started processing "${item.title}".`,
+      });
+      setAvailableWaste(prev => prev.filter(fi => fi.id !== id));
+    }
   };
 
   return (
@@ -54,7 +50,7 @@ export default function ManurerDashboardPage() {
               <Leaf className="h-10 w-10 text-primary" />
               <div>
                 <h1 className="font-headline text-4xl font-bold">Organic Manurer Dashboard</h1>
-                <p className="text-muted-foreground text-lg">Process aged and unclaimed food waste into valuable organic manure.</p>
+                <p className="text-muted-foreground text-lg">Process aged (12+ hours) and unclaimed food waste into valuable organic manure.</p>
               </div>
             </div>
             <Link href="/?showRoles=true" passHref>
@@ -71,13 +67,13 @@ export default function ManurerDashboardPage() {
                 <CardTitle className="font-headline text-2xl">Aged & Unclaimed Food for Processing</CardTitle>
               </div>
               <CardDescription>
-                These items were listed more than two days ago and have not been claimed. They are available for manure processing.
+                These items were listed more than 12 hours ago and have not been claimed. They are available for manure processing.
               </CardDescription>
             </CardHeader>
             <CardContent>
               {isLoading ? (
                  <div className="text-center py-10">
-                  <Loader2 className="mx-auto h-12 w-12 animate-spin text-primary mb-4" />
+                  <LoaderIcon className="mx-auto h-12 w-12 animate-spin text-primary mb-4" />
                   <p className="text-muted-foreground">Loading available items...</p>
                 </div>
               ) : availableWaste.length > 0 ? (
@@ -95,7 +91,7 @@ export default function ManurerDashboardPage() {
                 <div className="text-center py-10">
                   <ArchiveRestore className="mx-auto h-16 w-16 text-muted-foreground mb-4" />
                   <h2 className="font-headline text-2xl font-semibold mb-2">No Aged Food Waste Currently Available</h2>
-                  <p className="text-muted-foreground">Check back later for items suitable for processing.</p>
+                  <p className="text-muted-foreground">Check back later for items older than 12 hours suitable for processing.</p>
                 </div>
               )}
             </CardContent>
