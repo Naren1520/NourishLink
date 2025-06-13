@@ -18,14 +18,13 @@ import {
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { User, Phone, ArrowRight } from "lucide-react";
-// import { useToast } from "@/hooks/use-toast"; // Removed useToast import
 
 const profileFormSchema = z.object({
   name: z.string().min(2, {
     message: "Name must be at least 2 characters.",
   }),
-  mobileNumber: z.string().regex(/^\+?[1-9]\d{1,14}$/, { // Basic E.164 format validation
-    message: "Please enter a valid mobile number (e.g., +1234567890).",
+  mobileNumber: z.string().regex(/^(?:\+91)?[6-9]\d{9}$/, {
+    message: "Please enter a valid Indian mobile number (e.g., +919876543210 or 9876543210).",
   }),
 });
 
@@ -38,7 +37,6 @@ const defaultValues: Partial<ProfileFormValues> = {
 
 export default function SetupProfilePage() {
   const router = useRouter();
-  // const { toast } = useToast(); // Removed toast initialization
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
     defaultValues,
@@ -47,16 +45,6 @@ export default function SetupProfilePage() {
 
   function onSubmit(data: ProfileFormValues) {
     console.log("Profile Data Submitted:", data);
-    // Toast notification removed
-    // toast({
-    //   title: "Profile Information (Mock Submit)",
-    //   description: (
-    //     <pre className="mt-2 w-full max-w-[300px] sm:max-w-[340px] rounded-md bg-slate-950 p-4 overflow-x-auto">
-    //       <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-    //     </pre>
-    //   ),
-    // });
-    // In a real app, you would save this data to a backend or state management
     router.push('/?showRoles=true');
   }
 
@@ -83,7 +71,7 @@ export default function SetupProfilePage() {
                   <FormControl>
                     <div className="relative">
                       <User className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input placeholder="e.g., Jane Doe" className="pl-8 sm:pl-10" {...field} />
+                      <Input placeholder="e.g., Priya Sharma" className="pl-8 sm:pl-10" {...field} />
                     </div>
                   </FormControl>
                   <FormMessage />
@@ -99,11 +87,11 @@ export default function SetupProfilePage() {
                   <FormControl>
                     <div className="relative">
                       <Phone className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input type="tel" placeholder="e.g., +1234567890" className="pl-8 sm:pl-10" {...field} />
+                      <Input type="tel" placeholder="e.g., +919876543210" className="pl-8 sm:pl-10" {...field} />
                     </div>
                   </FormControl>
                   <FormDescription className="text-xs sm:text-sm">
-                    Include your country code (e.g., +1 for US).
+                    Enter your 10-digit mobile number. You can include +91.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>

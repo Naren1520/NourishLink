@@ -5,7 +5,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { FoodListItem, type FoodItem } from '@/components/FoodListItem';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { PawPrint, ListFilter, DollarSign, Home, Loader2 as LoaderIcon, AlertTriangle, ShoppingCart, ClockIcon, HelpCircleIcon } from 'lucide-react';
+import { PawPrint, ListFilter, IndianRupee, Home, Loader2 as LoaderIcon, AlertTriangle, ShoppingCart, ClockIcon, HelpCircleIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
@@ -75,7 +75,7 @@ export default function AnimalHusbandryDashboardPage() {
           <Card className="shadow-lg mb-6 sm:mb-8">
             <CardHeader>
                 <div className="flex items-center gap-2 sm:gap-3">
-                    <DollarSign className="h-6 w-6 sm:h-7 sm:w-7 text-primary" />
+                    <IndianRupee className="h-6 w-6 sm:h-7 sm:w-7 text-primary" />
                     <CardTitle className="font-headline text-xl sm:text-2xl">Available Food for Purchase (Animal Feed)</CardTitle>
                 </div>
               <CardDescription className="text-sm sm:text-base">
@@ -126,7 +126,7 @@ export default function AnimalHusbandryDashboardPage() {
                     <li key={interest.id} className="p-3 sm:p-4 border rounded-lg bg-card shadow">
                       <h3 className="font-semibold text-base sm:text-lg">{interest.title}</h3>
                       <p className="text-xs sm:text-sm text-muted-foreground">Quantity: {interest.quantity}</p>
-                      <p className="text-xs sm:text-sm text-muted-foreground">Price: ${interest.priceAmount?.toFixed(2)}</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground">Price: ₹{interest.priceAmount?.toFixed(2)}</p>
                       <p className="text-xs sm:text-sm text-muted-foreground">
                         Status: <span className="font-medium text-purple-500">{interest.interestStatus}</span>
                       </p>

@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Truck, Sparkles, Home, Loader2 as LoaderIcon, AlertTriangle, Search, Scale, Building2, Utensils, PawPrintIcon, LeafIcon, ClipboardList, PackageCheck, CheckCircle } from 'lucide-react';
+import { Truck, Sparkles, Home, Loader2 as LoaderIcon, AlertTriangle, Search, Scale, Building2, Utensils, PawPrintIcon, LeafIcon, ClipboardList, PackageCheck, CheckCircle, Map } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { useState, useEffect, useMemo } from 'react';
@@ -24,10 +24,10 @@ export const mockFoodItems: FoodItem[] = [
     title: 'Surplus Sandwiches & Salads (Fresh)',
     description: 'Freshly made sandwiches (veg & non-veg) and mixed green salads from a corporate lunch event. Organizer: Event Co.',
     quantity: 'Approx. 50 units',
-    pickupLocation: '123 Business Park, Downtown',
+    pickupLocation: '123 Business Park, Downtown, Mumbai',
     pickupDate: 'Today',
     pickupTime: '03:00 PM',
-    contact: 'Event Co. (555-1234)',
+    contact: 'Event Co. (98XXXXXX01)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'sandwiches salads',
     uploadTimestamp: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours old
@@ -39,26 +39,26 @@ export const mockFoodItems: FoodItem[] = [
     title: 'Leftover Bakery Items (Priced, 5hrs old)',
     description: 'Assorted pastries, bread, and muffins. Available for purchase. Organizer: Conference Organizers',
     quantity: '3 large boxes',
-    pickupLocation: 'Grand Convention Hall, City Center',
+    pickupLocation: 'Grand Convention Hall, City Center, Delhi',
     pickupDate: 'Today',
     pickupTime: '11:00 AM',
-    contact: 'Conference Organizers (555-5678)',
+    contact: 'Conference Organizers (98XXXXXX02)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'bakery items',
     uploadTimestamp: new Date(Date.now() - 5 * 60 * 60 * 1000), // 5 hours old
     isClaimed: false,
     priceType: 'selling',
-    priceAmount: 25.00,
+    priceAmount: 250.00,
   },
    {
     id: '3',
     title: 'Wedding Banquet Feast (Claimed, 1hr old)',
     description: 'Variety of dishes including rice, curries, and desserts from a wedding reception. Organizer: Wedding Planner.',
     quantity: 'Serves 30-40 people',
-    pickupLocation: 'The Rose Ballroom, Uptown',
+    pickupLocation: 'The Rose Ballroom, Uptown, Bangalore',
     pickupDate: 'Today',
     pickupTime: '10:00 PM',
-    contact: 'Wedding Planner (555-8765)',
+    contact: 'Wedding Planner (98XXXXXX03)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'banquet food',
     uploadTimestamp: new Date(Date.now() - 1 * 60 * 60 * 1000), 
@@ -70,10 +70,10 @@ export const mockFoodItems: FoodItem[] = [
     title: 'Office Catering Extras (25hrs old)',
     description: 'Sealed meal boxes from an office event. Good for processing. Organizer: Office Admin.',
     quantity: 'Approx. 20 boxes',
-    pickupLocation: 'Tech Hub, Suite 404',
+    pickupLocation: 'Tech Hub, Suite 404, Pune',
     pickupDate: 'Yesterday', 
     pickupTime: '05:00 PM',
-    contact: 'Office Admin (555-0001)',
+    contact: 'Office Admin (98XXXXXX04)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'meal boxes office',
     uploadTimestamp: new Date(Date.now() - 25 * 60 * 60 * 1000), // 25 hours old
@@ -85,26 +85,26 @@ export const mockFoodItems: FoodItem[] = [
     title: 'Fruit Stand Surplus (2 days old, Priced)',
     description: 'Overripe bananas, apples, oranges. Ideal for processing/feed. Organizer: Green Farms.',
     quantity: '5 crates',
-    pickupLocation: 'Farmers Market, Stall 12',
+    pickupLocation: 'Farmers Market, Stall 12, Hyderabad',
     pickupDate: 'Yesterday',
     pickupTime: '02:00 PM',
-    contact: 'Green Farms (555-0002)',
+    contact: 'Green Farms (98XXXXXX05)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'fruits surplus',
     uploadTimestamp: daysAgo(2), // 2 days old
     isClaimed: false,
     priceType: 'selling',
-    priceAmount: 5.00,
+    priceAmount: 50.00,
   },
   {
     id: '6',
     title: 'Catered Lunch (7hrs old)',
     description: 'Remaining portions from a catered lunch. Includes vegetarian and chicken options. Organizer: Startup Inc.',
     quantity: 'Approx. 15 meals',
-    pickupLocation: 'Innovation Center, Conf Room A',
+    pickupLocation: 'Innovation Center, Conf Room A, Chennai',
     pickupDate: 'Today',
     pickupTime: 'Flexible PM',
-    contact: 'Startup Inc. (555-0015)',
+    contact: 'Startup Inc. (98XXXXXX06)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'catered lunch',
     uploadTimestamp: new Date(Date.now() - 7 * 60 * 60 * 1000), // 7 hours old
@@ -116,10 +116,10 @@ export const mockFoodItems: FoodItem[] = [
     title: 'Conference Snacks (13hrs old)',
     description: 'Leftover snacks - chips, cookies, granola bars. Organizer: Summit Coordinators.',
     quantity: '2 large bins',
-    pickupLocation: 'Tech Summit Venue, Hall B',
+    pickupLocation: 'Tech Summit Venue, Hall B, Gurgaon',
     pickupDate: 'Yesterday',
     pickupTime: '06:00 PM',
-    contact: 'Summit Coordinators (555-0020)',
+    contact: 'Summit Coordinators (98XXXXXX07)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'conference snacks',
     uploadTimestamp: new Date(Date.now() - 13 * 60 * 60 * 1000), // 13 hours old
@@ -131,10 +131,10 @@ export const mockFoodItems: FoodItem[] = [
     title: 'Spoiled Produce (5 days old)',
     description: 'Vegetables and fruits well past their prime, suitable only for composting. Organizer: Local Farm.',
     quantity: '10 crates',
-    pickupLocation: 'Farm Back Storage, Rural Route 5',
+    pickupLocation: 'Farm Back Storage, Rural Route 5, Nashik',
     pickupDate: 'Available Immediately',
     pickupTime: 'Anytime',
-    contact: 'Local Farm (555-0050)',
+    contact: 'Local Farm (98XXXXXX08)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'spoiled produce',
     uploadTimestamp: daysAgo(5), // 5 days old
@@ -146,10 +146,10 @@ export const mockFoodItems: FoodItem[] = [
     title: 'Very Old Bread (1 week old)',
     description: 'Stale bread, good for high-quality compost. Organizer: Bakery Outlet.',
     quantity: '5 large bags',
-    pickupLocation: 'Bakery Outlet, Industrial Zone',
+    pickupLocation: 'Bakery Outlet, Industrial Zone, Ahmedabad',
     pickupDate: 'Available Immediately',
     pickupTime: 'Anytime',
-    contact: 'Bakery Outlet (555-0055)',
+    contact: 'Bakery Outlet (98XXXXXX09)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'old bread',
     uploadTimestamp: daysAgo(7), // 7 days old
@@ -183,13 +183,13 @@ const mockAssignedTasks: AssignedTask[] = [
     quantity: 'Approx. 20 units',
     pickupFrom: {
       name: 'Event Co.',
-      location: '123 Business Park, Downtown',
-      contact: '555-1234',
+      location: '123 Business Park, Downtown, Mumbai',
+      contact: '98XXXXXX01',
     },
     deliverTo: {
       name: 'Community Shelter Downtown',
-      location: '101 Main Street, Downtown',
-      contact: 'Shelter Admin (555-7777)',
+      location: '101 Main Street, Downtown, Mumbai',
+      contact: 'Shelter Admin (98XXXXXX10)',
     },
     status: 'Pending Pickup',
     notes: 'Recipient expects delivery by 5 PM.',
@@ -200,8 +200,8 @@ const mockAssignedTasks: AssignedTask[] = [
     quantity: 'Approx. 10 meals',
     pickupFrom: {
       name: 'Startup Inc.',
-      location: 'Innovation Center, Conf Room A',
-      contact: '555-0015',
+      location: 'Innovation Center, Conf Room A, Chennai',
+      contact: '98XXXXXX06',
     },
     status: 'Pending Pickup',
     notes: 'Pickup confirmed with organizer for 3 PM.',
@@ -212,13 +212,13 @@ const mockAssignedTasks: AssignedTask[] = [
     quantity: '2 crates',
     pickupFrom: {
         name: 'Green Farms',
-        location: 'Farmers Market, Stall 12',
-        contact: '555-0002',
+        location: 'Farmers Market, Stall 12, Hyderabad',
+        contact: '98XXXXXX05',
     },
     deliverTo: {
         name: 'Animal Feed Processor Inc.',
-        location: 'Industrial Area, Unit B',
-        contact: 'Processor Admin (555-9999)'
+        location: 'Industrial Area, Unit B, Hyderabad',
+        contact: 'Processor Admin (98XXXXXX11)'
     },
     status: 'En Route',
     notes: 'Invoice #123 required for priced item.'
@@ -481,7 +481,7 @@ export default function CollectorDashboardPage() {
                         )}
                         {task.notes && <p><strong className="font-medium">Notes:</strong> {task.notes}</p>}
                       </div>
-                      <div className="mt-3 sm:mt-4 flex flex-col sm:flex-row gap-2">
+                      <div className="mt-3 sm:mt-4 flex flex-col sm:flex-row gap-2 items-start">
                         {task.status === 'Pending Pickup' && (
                            <Button 
                              size="sm" 
@@ -502,6 +502,20 @@ export default function CollectorDashboardPage() {
                              <CheckCircle className="mr-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" /> Mark as Delivered / Completed
                            </Button>
                         )}
+                        {task.deliverTo && (task.status === 'En Route' || task.status === 'Pending Pickup') && (
+                            <Button asChild size="sm" variant="link" className="text-xs sm:text-sm w-full sm:w-auto p-0 h-auto self-start sm:self-center">
+                                <Link href={`https://maps.google.com/?q=${encodeURIComponent(task.deliverTo.location)}`} target="_blank" rel="noopener noreferrer">
+                                    <Map className="mr-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" /> Track on Map
+                                </Link>
+                            </Button>
+                        )}
+                         {!task.deliverTo && (task.status === 'Pending Pickup' || task.status === 'Pending Drop-off at Hub') && (
+                             <Button asChild size="sm" variant="link" className="text-xs sm:text-sm w-full sm:w-auto p-0 h-auto self-start sm:self-center">
+                                <Link href={`https://maps.google.com/?q=${encodeURIComponent(task.pickupFrom.location)}`} target="_blank" rel="noopener noreferrer">
+                                    <Map className="mr-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" /> View Pickup Location
+                                </Link>
+                            </Button>
+                         )}
                       </div>
                     </li>
                   ))}
@@ -543,5 +557,3 @@ export default function CollectorDashboardPage() {
     </div>
   );
 }
-
-    

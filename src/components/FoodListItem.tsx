@@ -2,7 +2,7 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Utensils, MapPin, CalendarDays, Clock, Phone, DollarSign } from "lucide-react";
+import { Utensils, MapPin, CalendarDays, Clock, Phone, IndianRupee } from "lucide-react";
 import Image from "next/image";
 
 export interface FoodItem {
@@ -51,7 +51,7 @@ export function FoodListItem({ item, actionText = "View Details", onAction }: Fo
           <div>
             {item.priceType === 'selling' && typeof item.priceAmount === 'number' && item.priceAmount >= 0 ? (
               <div className="flex items-center gap-1 text-lg font-semibold text-primary">
-                <DollarSign className="h-5 w-5" />
+                <IndianRupee className="h-5 w-5" />
                 <span>{item.priceAmount.toFixed(2)}</span>
               </div>
             ) : item.priceType === 'free' ? (
@@ -89,3 +89,4 @@ export function FoodListItem({ item, actionText = "View Details", onAction }: Fo
     </Card>
   );
 }
+

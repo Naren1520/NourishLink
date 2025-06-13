@@ -23,7 +23,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { CalendarIcon, Utensils, Clock, DollarSign } from "lucide-react";
+import { CalendarIcon, Utensils, Clock, IndianRupee } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
@@ -178,14 +178,14 @@ export function FoodInputForm() {
             name="priceAmount"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Selling Price (Amount)</FormLabel>
+                <FormLabel>Selling Price (Amount in ₹)</FormLabel>
                 <FormControl>
                   <div className="relative">
-                    <DollarSign className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input type="number" placeholder="e.g., 10.00" className="pl-8 sm:pl-10" {...field} step="0.01" />
+                    <IndianRupee className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input type="number" placeholder="e.g., 750.00" className="pl-8 sm:pl-10" {...field} step="0.01" />
                   </div>
                 </FormControl>
-                <FormDescription className="text-xs sm:text-sm">Enter the price if selling. Must be 0 or more.</FormDescription>
+                <FormDescription className="text-xs sm:text-sm">Enter the price in INR if selling. Must be 0 or more.</FormDescription>
                 <FormMessage />
               </FormItem>
             )}
@@ -303,3 +303,4 @@ export function FoodInputForm() {
     </Form>
   );
 }
+

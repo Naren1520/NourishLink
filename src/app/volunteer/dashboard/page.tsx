@@ -5,7 +5,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { FoodListItem, type FoodItem } from '@/components/FoodListItem'; 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { HandHelping, ListFilter, Home, Loader2 as LoaderIcon, AlertTriangle, ClipboardList, ClockIcon, HelpCircleIcon } from 'lucide-react';
+import { HandHelping, ListFilter, Home, Loader2 as LoaderIcon, AlertTriangle, ClipboardList, Map, ClockIcon, HelpCircleIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
@@ -129,6 +129,11 @@ export default function VolunteerDashboardPage() {
                         }`}>{assignment.assignmentStatus}</span>
                       </p>
                       <p className="text-xs text-muted-foreground mt-1">Pickup: {assignment.pickupLocation} ({assignment.pickupDate} at {assignment.pickupTime})</p>
+                      <Button asChild size="sm" variant="link" className="mt-2 text-xs sm:text-sm p-0 h-auto">
+                        <Link href={`https://maps.google.com/?q=${encodeURIComponent(assignment.pickupLocation)}`} target="_blank" rel="noopener noreferrer">
+                            <Map className="mr-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" /> Track Pickup Route
+                        </Link>
+                       </Button>
                     </li>
                   ))}
                 </ul>

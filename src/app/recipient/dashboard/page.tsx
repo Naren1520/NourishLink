@@ -5,7 +5,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { FoodListItem, type FoodItem } from '@/components/FoodListItem'; 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Users, ListFilter, Home, Loader2 as LoaderIcon, AlertTriangle, PackageCheck, ClockIcon, HelpCircleIcon } from 'lucide-react';
+import { Users, ListFilter, Home, Loader2 as LoaderIcon, AlertTriangle, PackageCheck, MapPin, ClockIcon, HelpCircleIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
@@ -16,10 +16,10 @@ const mockRecipientFoodItems: FoodItem[] = [
     title: 'Community Meal Packets (Fresh - 2hrs old)',
     description: 'Balanced meal packets suitable for individuals and families, collected from various events.',
     quantity: 'Approx. 100 packets',
-    pickupLocation: 'Central Distribution Hub, 50 Community Drive',
+    pickupLocation: 'Central Distribution Hub, 50 Community Drive, Mumbai',
     pickupDate: 'Today',
     pickupTime: '05:00 PM - 07:00 PM',
-    contact: 'Food Linker Hub (555-0011)',
+    contact: 'Food Linker Hub (98XXXXXX20)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'meal packets',
     uploadTimestamp: new Date(Date.now() - 2 * 60 * 60 * 1000), 
@@ -31,10 +31,10 @@ const mockRecipientFoodItems: FoodItem[] = [
     title: 'Fresh Produce Box (14hrs old - Filtered Out)',
     description: 'Boxes of assorted fresh fruits and vegetables.',
     quantity: '20 boxes available',
-    pickupLocation: 'Green Grocer Collection Point, 77 Harvest Lane',
+    pickupLocation: 'Green Grocer Collection Point, 77 Harvest Lane, Pune',
     pickupDate: 'Yesterday',
     pickupTime: '01:00 PM - 03:00 PM',
-    contact: 'Harvest Helpers (555-0022)',
+    contact: 'Harvest Helpers (98XXXXXX21)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'fresh produce',
     uploadTimestamp: new Date(Date.now() - 14 * 60 * 60 * 1000), 
@@ -46,10 +46,10 @@ const mockRecipientFoodItems: FoodItem[] = [
     title: 'Morning Bakery Surplus (5hrs old)',
     description: 'Freshly baked goods available for immediate pickup.',
     quantity: '1 large box',
-    pickupLocation: 'Corner Bakery, Main Street',
+    pickupLocation: 'Corner Bakery, Main Street, Bangalore',
     pickupDate: 'Today',
     pickupTime: '09:00 AM - 11:00 AM',
-    contact: 'Bakery Manager (555-0033)',
+    contact: 'Bakery Manager (98XXXXXX22)',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'bakery goods',
     uploadTimestamp: new Date(Date.now() - 5 * 60 * 60 * 1000), 
@@ -172,6 +172,11 @@ export default function RecipientDashboardPage() {
                         }`}>{request.requestStatus}</span>
                       </p>
                        <p className="text-xs text-muted-foreground mt-1">Pickup: {request.pickupLocation} ({request.pickupDate} at {request.pickupTime})</p>
+                       <Button asChild size="sm" variant="link" className="mt-2 text-xs sm:text-sm p-0 h-auto">
+                        <Link href={`https://maps.google.com/?q=${encodeURIComponent(request.pickupLocation)}`} target="_blank" rel="noopener noreferrer">
+                            <MapPin className="mr-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" /> Track Delivery / View Location
+                        </Link>
+                       </Button>
                     </li>
                   ))}
                 </ul>
