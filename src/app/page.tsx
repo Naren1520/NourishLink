@@ -74,7 +74,7 @@ export default function LoginPage() {
   }, [showRolesParam, showContent]);
 
   const handleGetStarted = () => {
-    router.push('/auth/login'); 
+    router.push('/setup-profile'); 
   };
 
   return (
@@ -90,11 +90,11 @@ export default function LoginPage() {
         className={`text-center transition-all duration-500 ease-in-out
           ${showContent 
             ? 'mb-4 sm:mb-8'
-            : 'flex flex-col justify-center flex-grow'
+            : 'flex flex-col justify-center flex-grow' 
           }
         `}
       >
-        <div> 
+        <div className={`${showContent ? '' : 'flex flex-col items-center justify-center flex-grow'}`}>
           <div className="inline-flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
             <Package2 className="h-10 w-10 sm:h-12 md:h-16 md:w-16 text-primary" />
             <h1 className="font-headline text-3xl sm:text-4xl md:text-6xl font-bold text-primary">Food Linker</h1>
@@ -105,11 +105,11 @@ export default function LoginPage() {
 
       <div
         className={`
-          text-center
+          text-center 
           transition-all duration-300 ease-out
           ${showContent
             ? 'opacity-0 scale-90 -translate-y-4 max-h-0 pointer-events-none mb-0'
-            : 'opacity-100 scale-100 translate-y-0 max-h-40 mt-12 mb-10' 
+            : 'opacity-100 scale-100 translate-y-0 max-h-40 mt-12 mb-10'
           }
         `}
         style={{ overflow: 'hidden' }}
@@ -163,7 +163,7 @@ export default function LoginPage() {
           transform transition-all duration-500 ease-in-out
           ${showContent
             ? 'opacity-100 translate-y-0 delay-[600ms]'
-            : 'opacity-0 translate-y-10 pointer-events-none'
+            : 'opacity-0 translate-y-10 pointer-events-none' 
           }
         `}
       >
