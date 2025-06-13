@@ -11,7 +11,7 @@ export function AppHeader() {
           <span className="font-headline text-xl font-bold">Food Linker</span>
         </Link>
         <nav className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs sm:gap-x-1 sm:text-sm lg:gap-x-2">
-          <Link href="/?showRoles=true" className="text-muted-foreground transition-colors hover:text-foreground flex items-center gap-1 p-1 rounded-md hover:bg-accent/50">
+          <Link href="/auth/login" className="text-muted-foreground transition-colors hover:text-foreground flex items-center gap-1 p-1 rounded-md hover:bg-accent/50">
             <Home className="h-3 w-3 sm:h-4 sm:w-4" /> Login
           </Link>
           <Link href="/organizer/dashboard" className="text-muted-foreground transition-colors hover:text-foreground flex items-center gap-1 p-1 rounded-md hover:bg-accent/50">

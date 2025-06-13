@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation'; // Import useRouter
+import { useSearchParams, useRouter } from 'next/navigation';
 import { RoleCard } from '@/components/RoleCard';
 import { Button } from '@/components/ui/button';
 import { Building2, Truck, Users, Package2, ArrowRight, Leaf, HandHelping, PawPrint, LucideIcon } from 'lucide-react';
@@ -62,7 +62,7 @@ const rolesData: RoleData[] = [
 
 export default function LoginPage() {
   const searchParams = useSearchParams();
-  const router = useRouter(); // Initialize useRouter
+  const router = useRouter();
   const showRolesParam = searchParams.get('showRoles');
 
   const [showContent, setShowContent] = useState(showRolesParam === 'true');
@@ -74,7 +74,7 @@ export default function LoginPage() {
   }, [showRolesParam, showContent]);
 
   const handleGetStarted = () => {
-    router.push('/setup-profile'); // Navigate to the new setup-profile page
+    router.push('/auth/login'); 
   };
 
   return (
@@ -89,12 +89,12 @@ export default function LoginPage() {
       <header
         className={`text-center transition-all duration-500 ease-in-out
           ${showContent 
-            ? 'mb-4 sm:mb-8'  // Margin for header when roles are shown
-            : 'flex flex-col justify-center flex-grow' // Header itself grows and centers its content vertically
+            ? 'mb-4 sm:mb-8'
+            : 'flex flex-col justify-center flex-grow'
           }
         `}
       >
-        <div> {/* This div ensures the logo group is treated as a single block for flex centering */}
+        <div> 
           <div className="inline-flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
             <Package2 className="h-10 w-10 sm:h-12 md:h-16 md:w-16 text-primary" />
             <h1 className="font-headline text-3xl sm:text-4xl md:text-6xl font-bold text-primary">Food Linker</h1>
@@ -109,14 +109,14 @@ export default function LoginPage() {
           transition-all duration-300 ease-out
           ${showContent
             ? 'opacity-0 scale-90 -translate-y-4 max-h-0 pointer-events-none mb-0'
-            : 'opacity-100 scale-100 translate-y-0 max-h-40 mt-12 mb-10' // mt-12 for space from centered logo, mb-10 for space below button
+            : 'opacity-100 scale-100 translate-y-0 max-h-40 mt-12 mb-10' 
           }
         `}
         style={{ overflow: 'hidden' }}
       >
         <Button
           size="lg"
-          onClick={handleGetStarted} // Updated onClick handler
+          onClick={handleGetStarted}
           className="font-headline text-md sm:text-lg md:text-xl px-5 py-3 sm:px-6 sm:py-4 md:px-8 md:py-6 shadow-lg"
           aria-label="Get started with Food Linker"
         >
@@ -163,7 +163,7 @@ export default function LoginPage() {
           transform transition-all duration-500 ease-in-out
           ${showContent
             ? 'opacity-100 translate-y-0 delay-[600ms]'
-            : 'opacity-0 translate-y-10 pointer-events-none' // Still hidden in initial view
+            : 'opacity-0 translate-y-10 pointer-events-none'
           }
         `}
       >
