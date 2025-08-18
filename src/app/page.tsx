@@ -2,10 +2,11 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { RoleCard } from '@/components/RoleCard';
 import { Button } from '@/components/ui/button';
 import { Building2, Truck, Users, Package2, ArrowRight, Leaf, HandHelping, PawPrint, LucideIcon } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 interface RoleData {
   icon: LucideIcon;
@@ -78,11 +79,14 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 overflow-hidden">
+    <div className="relative flex flex-col items-center min-h-screen p-4 sm:p-6 overflow-hidden">
       <div
-        className="absolute inset-0 bg-cover bg-center z-[-20]"
-        style={{ backgroundImage: "url('https://placehold.co/1920x1080/000000/000000.png')" }}
-        data-ai-hint="black background"
+        className="absolute inset-0 bg-cover bg-center z-[-20] animate-slow-pan"
+        style={{ 
+          backgroundImage: "url('https://placehold.co/1920x1080/000000/000000.png')",
+          backgroundSize: "150% 150%" 
+        }}
+        data-ai-hint="dark abstract"
       />
       <div className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/70 to-muted/80 z-[-10]" />
       
@@ -94,13 +98,11 @@ export default function LoginPage() {
           }
         `}
       >
-        <div className={`${showContent ? '' : 'flex flex-col items-center justify-center flex-grow'}`}>
-          <div className="inline-flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
-            <Package2 className="h-10 w-10 sm:h-12 md:h-16 md:w-16 text-primary" />
-            <h1 className="font-headline text-3xl sm:text-4xl md:text-6xl font-bold text-primary">Food Linker</h1>
-          </div>
-          <p className="font-headline text-lg sm:text-xl md:text-3xl text-foreground">Save Food. Share Hope.</p>
+        <div className="inline-flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+          <Package2 className="h-10 w-10 sm:h-12 md:h-16 md:w-16 text-primary" />
+          <h1 className="font-headline text-3xl sm:text-4xl md:text-6xl font-bold text-primary">Food Linker</h1>
         </div>
+        <p className="font-headline text-lg sm:text-xl md:text-3xl text-foreground">Save Food. Share Hope.</p>
       </header>
 
       <div
